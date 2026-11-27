@@ -40,6 +40,13 @@ Next.js (App Router) + Supabase (DB/Storage/Auth làm CMS) + Vercel + GitHub.
 2. Khai báo 2 biến môi trường ở trên trong **Project Settings → Environment Variables**.
 3. Mỗi lần push lên `main` sẽ tự deploy production; mỗi PR có preview URL riêng.
 
+**Tên miền chính thức:** https://www.hienlinh-fmm.org (đã trỏ về Vercel). Địa chỉ này khai báo ở
+`SITE.url` trong `src/lib/site-config.ts` và được dùng cho `sitemap.xml`, `robots.txt` và link chia sẻ
+mạng xã hội. Email liên hệ: `contact@hienlinh-fmm.org`.
+
+Sau khi đổi tên miền, nhớ vào Supabase → **Authentication → URL Configuration** đặt **Site URL**
+là `https://www.hienlinh-fmm.org` (dùng cho email đặt lại mật khẩu nếu sau này bật).
+
 ## Sitemap
 
 ```
@@ -56,6 +63,7 @@ Trang Chủ
 └── Tìm Kiếm             /tim-kiem         (tìm theo lĩnh vực / cơ sở / tin tức)
 
 /admin — khu vực quản trị (yêu cầu đăng nhập): tin tức, cơ sở, tin nhắn/đăng ký.
+/sitemap.xml, /robots.txt — tự sinh cho Google (chặn /admin, /huong-dan, /api).
 ```
 
 Ảnh/tài liệu tham khảo gốc (thiết kế, hình ảnh cơ sở, nội dung Home/About, bài viết thật trong `Ref/HINH ANH 2`) nằm trong `Ref/` — không dùng trực tiếp trong code; ảnh đã qua xử lý được lưu trong `public/images/` và `public/brand/`, nội dung thật đã được đưa vào migrations `0005`–`0007`.

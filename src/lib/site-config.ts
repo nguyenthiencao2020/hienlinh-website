@@ -6,6 +6,8 @@ export const SITE = {
   phone: "0388 478 772",
   email: "contact@hienlinh-fmm.org",
   website: "hienlinh-fmm.org",
+  // Tên miền chính thức (đã trỏ về Vercel) — dùng cho sitemap, link chia sẻ, SEO.
+  url: "https://www.hienlinh-fmm.org",
   // Điền link thật khi có — link nào để trống sẽ không hiển thị trên web.
   socials: {
     facebook: "",
