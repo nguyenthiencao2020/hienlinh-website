@@ -57,7 +57,7 @@ export default async function AdminMessagesPage() {
             <div className="flex shrink-0 flex-col items-end gap-2 text-sm">
               {msg.status !== "read" && (
                 <form action={markMessageStatus.bind(null, msg.id, "read")}>
-                  <button className="text-brand-orange underline" type="submit">
+                  <button className="text-brand-brown underline" type="submit">
                     Đánh dấu đã đọc
                   </button>
                 </form>

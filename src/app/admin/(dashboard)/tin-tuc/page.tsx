@@ -37,7 +37,7 @@ export default async function AdminNewsListPage() {
               </p>
             </div>
             <div className="flex items-center gap-3 text-sm">
-              <Link href={`/admin/tin-tuc/${post.id}`} className="text-brand-orange underline">
+              <Link href={`/admin/tin-tuc/${post.id}`} className="text-brand-brown underline">
                 Sửa
               </Link>
               <form action={deleteNews.bind(null, post.id)}>

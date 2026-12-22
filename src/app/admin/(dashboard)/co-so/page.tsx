@@ -30,7 +30,7 @@ export default async function AdminFacilitiesPage() {
               <p className="text-xs text-zinc-500">/{facility.slug}</p>
             </div>
             <div className="flex items-center gap-3 text-sm">
-              <Link href={`/admin/co-so/${facility.id}`} className="text-brand-orange underline">
+              <Link href={`/admin/co-so/${facility.id}`} className="text-brand-brown underline">
                 Sửa
               </Link>
               <form action={deleteFacility.bind(null, facility.id)}>

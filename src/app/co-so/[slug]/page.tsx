@@ -247,7 +247,7 @@ export default async function FacilityPage({
                             href={loc.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="mt-1.5 inline-flex items-center gap-1 text-sm font-medium text-brand-orange hover:underline"
+                            className="mt-1.5 inline-flex items-center gap-1 text-sm font-medium text-brand-brown hover:underline"
                           >
                             Xem bản đồ{loc.label ? ` ${loc.label.toLowerCase()}` : ""} ↗
                           </a>

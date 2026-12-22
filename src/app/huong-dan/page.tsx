@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
+import { ColorGuide } from "@/components/color-guide";
 import { SiteMapDiagram } from "@/components/site-map-diagram";
 
 export const metadata = {
@@ -16,6 +17,7 @@ const TOC = [
   { id: "co-so", label: "Quản lý cơ sở" },
   { id: "tin-nhan", label: "Tin nhắn & đăng ký" },
   { id: "su-co", label: "Khi gặp sự cố" },
+  { id: "bang-mau", label: "Bảng màu website" },
 ];
 
 function N({ n }: { n: number }) {
@@ -331,6 +333,14 @@ export default function HuongDanPage() {
               (phím F5). Nếu vẫn chưa thấy, đợi khoảng 1 phút rồi thử lại.
             </li>
           </ul>
+        </section>
+
+        <section className="mt-14">
+          <h2 id="bang-mau" className={h2}>8. Bảng màu website</h2>
+          <p className={p}>
+            Các màu đang dùng trên website, kèm mã màu để dùng khi thiết kế ảnh bìa, poster hoặc tài liệu cho Hiển Linh.
+          </p>
+          <ColorGuide />
         </section>
       </div>
     </div>
