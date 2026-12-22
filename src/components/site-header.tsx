@@ -43,6 +43,8 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
+                // Tin Tức đọc ?loai, ?page nên không được tải sẵn như trang tĩnh.
+                prefetch={item.href === "/tin-tuc" || null}
                 aria-current={active ? "page" : undefined}
                 className={`relative py-1 transition-colors hover:text-brand-green after:absolute after:bottom-0 after:left-0 after:h-[2px] after:rounded-full after:bg-brand-green after:transition-all after:duration-300 hover:after:w-full ${
                   active ? "text-brand-green after:w-full" : "after:w-0"
@@ -97,6 +99,7 @@ export function SiteHeader() {
               <li key={item.href}>
                 <Link
                   href={item.href}
+                  prefetch={item.href === "/tin-tuc" || null}
                   aria-current={active ? "page" : undefined}
                   className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                     active ? "bg-brand-green/10 text-brand-green" : "text-brand-brown hover:bg-zinc-50"

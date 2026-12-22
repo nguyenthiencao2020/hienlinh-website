@@ -346,6 +346,11 @@ html:has(.photo-dialog[open]) {
   display: none;
 }
 
+/* Không cho menu mờ dần hiện lại mỗi lần chuyển trang. */
+::view-transition-new(site-header) {
+  animation: none;
+}
+
 ::view-transition-group(.photo-morph),
 ::view-transition-group(.card-move) {
   animation-duration: 0.5s;
