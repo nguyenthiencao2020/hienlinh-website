@@ -1,7 +1,7 @@
-type GalleryPhoto = { src: string; thumb: string; alt: string };
+import type { Facility, GalleryPhoto } from "@/lib/types";
 
-// Album ảnh từng cơ sở: ảnh nằm ở public/images/gallery/<slug>-<số>.webp (lớn)
-// và <slug>-<số>-nho.webp (nhỏ). Thêm ảnh: chép 2 tệp rồi thêm một dòng mô tả.
+// Album có sẵn của từng cơ sở (ảnh /images/gallery/<slug>-<số>.webp và bản nhỏ
+// -nho.webp). Khi album được sửa trong trang quản trị thì dùng cột gallery.
 // Cơ sở không có trong danh sách thì trang không hiện album. Phòng khám chưa có
 // album vì ảnh chụp bệnh nhân cần được đồng ý trước.
 const CAPTIONS: Record<string, string[]> = {
@@ -37,7 +37,8 @@ const CAPTIONS: Record<string, string[]> = {
   "noi-tru-thang-tien": ["Các em trong lớp học may", "Các em thực hành may", "Các em sinh hoạt chung"],
 };
 
-export function facilityGallery(slug: string): GalleryPhoto[] {
+export function facilityGallery({ slug, gallery }: Pick<Facility, "slug" | "gallery">): GalleryPhoto[] {
+  if (gallery) return gallery;
   return (CAPTIONS[slug] ?? []).map((alt, i) => ({
     src: `/images/gallery/${slug}-${i + 1}.webp`,
     thumb: `/images/gallery/${slug}-${i + 1}-nho.webp`,

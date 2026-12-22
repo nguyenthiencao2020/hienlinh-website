@@ -15,8 +15,7 @@ import { Color, TextStyle } from "@tiptap/extension-text-style";
 import Highlight from "@tiptap/extension-highlight";
 import Youtube from "@tiptap/extension-youtube";
 import { useRef, useState } from "react";
-import { shrinkImage } from "@/lib/shrink-image";
-import { createClient } from "@/lib/supabase/client";
+import { uploadImage } from "@/lib/media";
 import { isRichHtml, plainTextToHtml } from "@/lib/rich-text";
 
 const MAX_VIDEO_MB = 50;
@@ -159,22 +158,22 @@ function Toolbar({ editor, uploadFolder }: { editor: Editor; uploadFolder: strin
 
   async function upload(file: File, kind: "image" | "video") {
     setUploading(kind);
-    const supabase = createClient();
-    const path = `${uploadFolder}/${Date.now()}-${file.name}`;
-    const { error } = await supabase.storage.from("media").upload(path, file);
-    setUploading(null);
-    if (error) {
-      window.alert("Tải lên thất bại: " + error.message);
+    try {
+      // Video được giữ nguyên, chỉ ảnh mới thu nhỏ.
+      return await uploadImage(file, uploadFolder);
+    } catch (err) {
+      window.alert("Tải lên thất bại: " + (err as Error).message);
       return null;
+    } finally {
+      setUploading(null);
     }
-    return supabase.storage.from("media").getPublicUrl(path).data.publicUrl;
   }
 
   async function onImage(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
-    const url = await upload(await shrinkImage(file), "image");
+    const url = await upload(file, "image");
     if (url) c().setImage({ src: url, alt: "" }).run();
   }
 

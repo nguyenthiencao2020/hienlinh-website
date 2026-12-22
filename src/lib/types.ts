@@ -26,6 +26,8 @@ export type NewsPost = {
   updated_at: string;
 };
 
+export type GalleryPhoto = { src: string; thumb: string; alt: string };
+
 export type Facility = {
   id: string;
   slug: string;
@@ -34,6 +36,8 @@ export type Facility = {
   address: string | null;
   description: string;
   cover_image_url: string | null;
+  // null: chưa sửa trong trang quản trị, dùng album có sẵn (facility-gallery.ts).
+  gallery?: GalleryPhoto[] | null;
   sort_order: number;
   created_at: string;
   updated_at: string;

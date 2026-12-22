@@ -1,6 +1,8 @@
 "use client";
 
+import { GalleryField } from "@/components/gallery-field";
 import { ImageUploadField } from "@/components/image-upload-field";
+import { facilityGallery } from "@/lib/facility-gallery";
 import type { Facility } from "@/lib/types";
 
 const PROGRAMS = [
@@ -81,6 +83,8 @@ export function FacilityForm({
           className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2"
         />
       </div>
+      {/* Chỉ hiện khi database đã có cột gallery (SQL 0010) và cơ sở đã được tạo. */}
+      {facility && facility.gallery !== undefined && <GalleryField defaultValue={facilityGallery(facility)} />}
       <button
         type="submit"
         className="rounded-full bg-brand-orange px-6 py-3 text-sm font-medium text-white hover:bg-brand-orange-dark"

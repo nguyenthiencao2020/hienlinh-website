@@ -83,7 +83,7 @@ export default async function FacilityPage({
     .filter(Boolean);
   const [lead, ...rest] = paragraphs;
   const ProgramIcon = (program && PROGRAM_ICONS[program.slug]) || LeafIcon;
-  const photos = facilityGallery(facility.slug);
+  const photos = facilityGallery(facility);
   const locations = parseLocations(facility.address);
   const phone = FACILITY_PHONES[facility.slug];
 
