@@ -173,6 +173,17 @@ body {
   animation: hero-open 1.1s cubic-bezier(0.33, 1, 0.68, 1) backwards;
 }
 
+/* Dải sóng chân hero dâng lên một lần khi mở trang. */
+@keyframes hero-wave {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.hero-wave {
+  animation: hero-wave 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
 /* Vệt nắng ấm lướt chéo qua ảnh hero Trang Chủ, tự chạy đúng một lần. */
 @keyframes sun-sweep {
   from {
@@ -379,6 +390,7 @@ html:has(.photo-dialog[open]) {
     animation: none !important;
   }
   .hero-open,
+  .hero-wave,
   .photo-grow,
   .heart-beat,
   .heart-glow,
