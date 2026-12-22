@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Image from "@/components/fade-image";
 
 const SIZES = {
-  lg: { grid: "lg:min-h-[640px]", text: "py-12 lg:pb-28 lg:pt-16", image: "h-80 sm:h-[26rem]", curve: "rounded-bl-[7rem] lg:rounded-bl-[20rem]" },
+  lg: { grid: "lg:min-h-[640px]", text: "py-12 lg:py-16", image: "h-80 sm:h-[26rem]", curve: "rounded-bl-[7rem] lg:rounded-bl-[20rem]" },
   md: { grid: "lg:min-h-[500px]", text: "py-10 lg:py-14", image: "h-72 sm:h-96", curve: "rounded-bl-[6rem] lg:rounded-bl-[15rem]" },
   sm: { grid: "lg:min-h-[400px]", text: "py-10 lg:pb-16 lg:pt-12", image: "h-60 sm:h-80", curve: "rounded-bl-[5rem] lg:rounded-bl-[12rem]" },
 };

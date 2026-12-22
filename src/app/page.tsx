@@ -2,7 +2,6 @@ import Image from "@/components/fade-image";
 import Link from "next/link";
 import { createPublicClient } from "@/lib/supabase/public";
 import { SplitHero } from "@/components/split-hero";
-import { ProgramStrip } from "@/components/program-strip";
 import { SITE } from "@/lib/site-config";
 import { ProgramCards } from "@/components/program-cards";
 import { Reveal } from "@/components/reveal";
@@ -65,7 +64,6 @@ export default async function Home() {
           </Link>
         </div>
       </SplitHero>
-      <ProgramStrip programs={programs ?? []} />
 
       {/* Section 2: Chúng tôi là ai */}
       <section className="px-6 py-20">
