@@ -17,7 +17,7 @@ export function FacilityCard({ facility, programName }: { facility: Facility; pr
   return (
     <Link
       href={`/co-so/${facility.slug}`}
-      className="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-200 shadow-sm ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-green/20"
+      className="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-200 shadow-sm ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-lg hover:shadow-brand-green/15"
     >
       <PhotoMorph name={`co-so-${facility.slug}`}>
         <div className="absolute inset-0 overflow-hidden rounded-2xl">
@@ -25,7 +25,7 @@ export function FacilityCard({ facility, programName }: { facility: Facility; pr
         src={facilityCover(facility)}
         alt={facility.name}
         fill
-        className="object-cover transition-transform duration-700 group-hover:scale-110"
+        className="photo-zoom object-cover"
         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
       />
         </div>

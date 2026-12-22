@@ -74,7 +74,7 @@ export default async function Home() {
               src="/images/about-story.webp"
               alt="Đội ngũ Hiển Linh đồng hành cùng cộng đồng"
               fill
-              className="object-cover transition-transform duration-700 hover:scale-105"
+              className="photo-zoom object-cover"
               sizes="(min-width: 640px) 50vw, 100vw"
             />
           </Reveal>

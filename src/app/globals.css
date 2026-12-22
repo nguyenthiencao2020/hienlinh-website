@@ -137,6 +137,19 @@ body {
   outline-offset: 2px;
 }
 
+/* Rê chuột vào thẻ: ảnh phóng rất nhẹ và chậm. Lớp ảnh được chuẩn bị sẵn
+   (will-change) nên không khựng lúc bắt đầu; chỉ dùng trên máy có chuột. */
+@media (hover: hover) {
+  .photo-zoom {
+    transition: scale 0.9s cubic-bezier(0.25, 0.6, 0.3, 1);
+    will-change: scale;
+  }
+  .group:hover .photo-zoom,
+  .photo-zoom:hover {
+    scale: 1.04;
+  }
+}
+
 /* ===== Hiệu ứng riêng từng trang (đều tắt khi máy bật giảm chuyển động) ===== */
 
 /* Ảnh hero mở ra theo đường cong từ góc trên bên phải. */
@@ -352,6 +365,7 @@ html:has(.photo-dialog[open]) {
     animation: none;
     transform: none;
   }
+  .photo-zoom,
   .program-panel,
   .program-panel-detail {
     transition: none;

@@ -136,7 +136,7 @@ export default async function AboutPage() {
               src="/images/about-story.webp"
               alt="Đồng hành cùng cộng đồng"
               fill
-              className="object-cover transition-transform duration-700 hover:scale-105"
+              className="photo-zoom object-cover"
               sizes="30vw"
             />
           </Reveal>

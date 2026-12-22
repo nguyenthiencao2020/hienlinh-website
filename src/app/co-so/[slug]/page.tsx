@@ -178,7 +178,7 @@ export default async function FacilityPage({
               <Reveal delay={160}>
                 <Link
                   href={`/hoat-dong/${program.slug}`}
-                  className="group mt-10 flex overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-green/15"
+                  className="group mt-10 flex overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200 transition-shadow duration-300 hover:shadow-lg hover:shadow-brand-green/15"
                 >
                   <PhotoMorph name={`linh-vuc-${program.slug}`}>
                   <div className="relative w-1/3 shrink-0 overflow-hidden sm:w-2/5">
@@ -186,7 +186,7 @@ export default async function FacilityPage({
                       src={program.cover_image_url || PROGRAM_FALLBACK_IMAGES[program.slug] || "/images/hero-page.webp"}
                       alt={program.name}
                       fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      className="photo-zoom object-cover"
                       sizes="(min-width: 640px) 280px, 33vw"
                     />
                   </div>

@@ -33,7 +33,7 @@ export function ProgramCards({ programs }: { programs: Program[] }) {
             <Reveal key={program.id} className="md:col-span-2 xl:col-span-1 xl:row-span-2">
               <Link
                 href={href}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl bg-gradient-to-br from-brand-green to-brand-green-dark text-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-green/25 md:flex-row xl:flex-col"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl bg-gradient-to-br from-brand-green to-brand-green-dark text-white shadow-md transition-shadow duration-300 hover:shadow-lg hover:shadow-brand-green/15 md:flex-row xl:flex-col"
               >
                 <PhotoMorph name={`linh-vuc-${program.slug}`}>
                 <div className="relative aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-80 md:w-1/2 xl:w-full xl:flex-1">
@@ -41,7 +41,7 @@ export function ProgramCards({ programs }: { programs: Program[] }) {
                     src={image}
                     alt={program.name}
                     fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="photo-zoom object-cover"
                     sizes="(min-width: 1280px) 430px, (min-width: 768px) 50vw, 100vw"
                   />
                 </div>
@@ -69,7 +69,7 @@ export function ProgramCards({ programs }: { programs: Program[] }) {
           <Reveal key={program.id} delay={i * 80}>
             <Link
               href={href}
-              className="group flex h-full min-h-72 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-green/15"
+              className="group flex h-full min-h-72 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-lg hover:shadow-brand-green/15"
             >
               <PhotoMorph name={`linh-vuc-${program.slug}`}>
               <div className="relative w-2/5 shrink-0 overflow-hidden">
@@ -77,7 +77,7 @@ export function ProgramCards({ programs }: { programs: Program[] }) {
                   src={image}
                   alt={program.name}
                   fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="photo-zoom object-cover"
                   sizes="(min-width: 1280px) 170px, (min-width: 768px) 20vw, 40vw"
                 />
               </div>

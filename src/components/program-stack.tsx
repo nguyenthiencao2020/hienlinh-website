@@ -37,7 +37,7 @@ export function ProgramStack({ programs }: { programs: Program[] }) {
                     src={image}
                     alt=""
                     fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="photo-zoom object-cover"
                     sizes="(min-width: 768px) 600px, 100vw"
                   />
                 </span>
