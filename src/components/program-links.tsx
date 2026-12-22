@@ -2,6 +2,7 @@ import Image from "@/components/fade-image";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { LeafIcon } from "@/components/icons";
+import { PhotoMorph } from "@/components/photo-morph";
 import { PROGRAM_FALLBACK_IMAGES, PROGRAM_ICONS } from "@/lib/program-images";
 import type { Program } from "@/lib/types";
 
@@ -22,6 +23,8 @@ export function ProgramLinks({ programs }: { programs: Program[] }) {
                 href={`/hoat-dong/${p.slug}`}
                 className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-brand-mist p-3 shadow-md outline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-orange"
               >
+                <PhotoMorph name={`linh-vuc-${p.slug}`}>
+                  <span className="absolute inset-0">
                 <Image
                   src={image}
                   alt=""
@@ -29,6 +32,8 @@ export function ProgramLinks({ programs }: { programs: Program[] }) {
                   className="object-cover"
                   sizes="(min-width: 1024px) 600px, (min-width: 640px) 50vw, 80vw"
                 />
+                  </span>
+                </PhotoMorph>
                 <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-brand-green shadow-lg transition-colors duration-300 group-hover:bg-brand-orange group-hover:text-white">
                   <Icon className="h-6 w-6" />
                 </span>

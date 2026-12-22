@@ -1,5 +1,6 @@
 import Image from "@/components/fade-image";
 import Link from "next/link";
+import { PhotoMorph } from "@/components/photo-morph";
 import type { NewsPost } from "@/lib/types";
 
 export function formatDate(iso: string | null) {
@@ -32,6 +33,7 @@ export function NewsCard({ post }: { post: NewsPost }) {
       href={`/tin-tuc/${post.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-green/15"
     >
+      <PhotoMorph name={`tin-${post.slug}`}>
       <div className="relative aspect-[16/10] overflow-hidden bg-zinc-100">
         <Image
           src={post.cover_image_url || "/images/hero-page.webp"}
@@ -41,6 +43,7 @@ export function NewsCard({ post }: { post: NewsPost }) {
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         />
       </div>
+      </PhotoMorph>
       <div className="flex flex-1 flex-col p-5">
         <Meta post={post} />
         <h3 className="mt-2 line-clamp-2 text-lg font-semibold leading-snug text-brand-green">{post.title}</h3>
@@ -61,6 +64,7 @@ export function NewsRowCard({ post }: { post: NewsPost }) {
       href={`/tin-tuc/${post.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-green/15 sm:flex-row"
     >
+      <PhotoMorph name={`tin-${post.slug}`}>
       <div className="relative aspect-[16/10] shrink-0 overflow-hidden bg-zinc-100 sm:aspect-auto sm:min-h-64 sm:w-2/5">
         <Image
           src={post.cover_image_url || "/images/hero-page.webp"}
@@ -70,6 +74,7 @@ export function NewsRowCard({ post }: { post: NewsPost }) {
           sizes="(min-width: 1024px) 240px, (min-width: 640px) 40vw, 100vw"
         />
       </div>
+      </PhotoMorph>
       <div className="flex min-w-0 flex-1 flex-col p-5">
         <Meta post={post} />
         <h3 className="mt-2 line-clamp-3 text-lg font-semibold leading-snug text-brand-green">{post.title}</h3>
@@ -90,6 +95,7 @@ export function NewsFeatureCard({ post }: { post: NewsPost }) {
       href={`/tin-tuc/${post.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-green/15"
     >
+      <PhotoMorph name={`tin-${post.slug}`}>
       <div className="relative aspect-[16/10] overflow-hidden bg-zinc-100 lg:aspect-auto lg:min-h-80 lg:flex-1">
         <Image
           src={post.cover_image_url || "/images/hero-page.webp"}
@@ -103,6 +109,7 @@ export function NewsFeatureCard({ post }: { post: NewsPost }) {
           Mới nhất
         </span>
       </div>
+      </PhotoMorph>
       <div className="flex flex-col p-6 sm:p-8">
         <Meta post={post} />
         <h2 className="mt-3 text-2xl font-bold leading-snug text-brand-green">{post.title}</h2>

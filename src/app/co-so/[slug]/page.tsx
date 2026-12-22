@@ -3,10 +3,13 @@ import Image from "@/components/fade-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { PhotoGallery } from "@/components/photo-gallery";
+import { PhotoMorph } from "@/components/photo-morph";
 import { SplitHero } from "@/components/split-hero";
 import { Reveal } from "@/components/reveal";
 import { HeartIcon, LeafIcon, MapPinIcon } from "@/components/icons";
 import { HIDDEN_FACILITIES_FILTER, FACILITY_PLACEHOLDER_INTROS } from "@/lib/facilities";
+import { facilityGallery } from "@/lib/facility-gallery";
 import { createPublicClient } from "@/lib/supabase/public";
 import { FacilityCard, facilityCover } from "@/components/facility-card";
 import { parseLocations } from "@/lib/maps";
@@ -79,11 +82,12 @@ export default async function FacilityPage({
     .filter(Boolean);
   const [lead, ...rest] = paragraphs;
   const ProgramIcon = (program && PROGRAM_ICONS[program.slug]) || LeafIcon;
+  const photos = facilityGallery(facility.slug);
   const locations = parseLocations(facility.address);
 
   return (
     <div>
-      <SplitHero size="md" imageSrc={facilityCover(facility)} imageAlt={facility.name}>
+      <SplitHero size="md" imageSrc={facilityCover(facility)} imageAlt={facility.name} morphName={`co-so-${facility.slug}`}>
         <Breadcrumbs
           className="reveal is-visible text-sm"
           items={[
@@ -163,12 +167,20 @@ export default async function FacilityPage({
               </Reveal>
             )}
 
+            {photos.length > 0 && (
+              <div className="mt-12">
+                <h2 className="mb-5 text-2xl font-bold text-brand-green">Hình ảnh</h2>
+                <PhotoGallery photos={photos} />
+              </div>
+            )}
+
             {program && (
               <Reveal delay={160}>
                 <Link
                   href={`/hoat-dong/${program.slug}`}
                   className="group mt-10 flex overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-green/15"
                 >
+                  <PhotoMorph name={`linh-vuc-${program.slug}`}>
                   <div className="relative w-1/3 shrink-0 overflow-hidden sm:w-2/5">
                     <Image
                       src={program.cover_image_url || PROGRAM_FALLBACK_IMAGES[program.slug] || "/images/hero-page.webp"}
@@ -178,6 +190,7 @@ export default async function FacilityPage({
                       sizes="(min-width: 640px) 280px, 33vw"
                     />
                   </div>
+                  </PhotoMorph>
                   <div className="flex flex-1 flex-col justify-center gap-2 p-5 sm:p-6">
                     <p className="text-xs font-semibold uppercase tracking-wide text-brand-brown">Thuộc lĩnh vực</p>
                     <div className="flex items-center gap-3">

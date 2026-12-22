@@ -2,7 +2,7 @@ import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { HIDDEN_FACILITIES_FILTER } from "@/lib/facilities";
 import { createPublicClient } from "@/lib/supabase/public";
-import { ProgramCards } from "@/components/program-cards";
+import { ProgramStack } from "@/components/program-stack";
 import { FacilityCard } from "@/components/facility-card";
 import type { Facility, Program } from "@/lib/types";
 
@@ -30,7 +30,7 @@ export default async function ProgramsPage() {
               Hành trình bền bỉ mang lại tri thức, sức khỏe, sự bình an và hơi ấm tình người cho từng mảnh đời.
             </p>
           </Reveal>
-          <ProgramCards programs={programs ?? []} />
+          <ProgramStack programs={programs ?? []} />
         </div>
       </section>
 

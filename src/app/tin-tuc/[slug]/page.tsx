@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArticleTools } from "@/components/article-tools";
 import { PageHero } from "@/components/page-hero";
 import { NewsCard, formatDate } from "@/components/news-card";
 import { Reveal } from "@/components/reveal";
@@ -19,11 +20,21 @@ export async function generateMetadata({
   const { slug } = await params;
   const { data } = await createPublicClient()
     .from("news")
-    .select("title, excerpt")
+    .select("title, excerpt, cover_image_url")
     .eq("slug", slug).eq("published", true)
-    .maybeSingle<{ title: string; excerpt: string | null }>();
+    .maybeSingle<{ title: string; excerpt: string | null; cover_image_url: string | null }>();
   if (!data) return {};
-  return { title: data.title, description: data.excerpt?.slice(0, 160) || undefined };
+  const description = data.excerpt?.slice(0, 160) || undefined;
+  return {
+    title: data.title,
+    description,
+    openGraph: {
+      type: "article",
+      title: data.title,
+      description,
+      images: [data.cover_image_url || "/images/chia-se.jpg"],
+    },
+  };
 }
 
 // Không render sẵn lúc build; mỗi slug được render ở lượt truy cập đầu rồi cache (ISR).
@@ -66,8 +77,9 @@ export default async function NewsDetailPage({
         title={post.title}
         crumbs={[{ label: "Tin Tức", href: "/tin-tuc" }, { label: "Bài viết" }]}
         imageSrc={post.cover_image_url || "/images/hero-page.webp"}
+        morphName={`tin-${post.slug}`}
       />
-      <Reveal className="mx-auto block max-w-3xl px-6 py-16">
+      <div className="mx-auto max-w-3xl px-6 py-16">
         <article>
           <div className="flex items-center gap-3 text-sm text-zinc-500">
             {post.category && (
@@ -79,13 +91,14 @@ export default async function NewsDetailPage({
               <span>{formatDate(post.published_at)}</span>
             )}
           </div>
+          <ArticleTools />
           {isRichHtml(post.content) ? (
             <div
-              className="prose prose-lg prose-zinc mt-6 max-w-none text-justify prose-headings:text-brand-green prose-a:text-brand-green prose-img:rounded-2xl prose-blockquote:border-brand-green"
+              className="prose prose-lg prose-zinc max-w-none text-justify prose-headings:text-brand-green prose-a:text-brand-green prose-img:rounded-2xl prose-blockquote:border-brand-green"
               dangerouslySetInnerHTML={{ __html: sanitizeRichText(post.content) }}
             />
           ) : (
-            <div className="prose prose-lg prose-zinc mt-6 max-w-none whitespace-pre-wrap text-justify">
+            <div className="prose prose-lg prose-zinc max-w-none whitespace-pre-wrap text-justify">
               {post.content}
             </div>
           )}
@@ -95,7 +108,7 @@ export default async function NewsDetailPage({
             </Link>
           </div>
         </article>
-      </Reveal>
+      </div>
 
       {related.length > 0 && (
         <section className="section-mist px-6 py-16">

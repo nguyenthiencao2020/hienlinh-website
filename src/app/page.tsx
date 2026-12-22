@@ -36,6 +36,7 @@ export default async function Home() {
         imageSrc="/images/hero-home.webp"
         imageAlt="Tình nguyện viên Hiển Linh trò chuyện, lắng nghe cùng các bạn trẻ"
         imagePosition="70% center"
+        lightTouch
       >
         <span className="reveal is-visible rounded-full bg-brand-green/10 px-4 py-2 text-sm font-semibold text-brand-green">
           {SITE.fullName}
@@ -126,31 +127,34 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Section 4: Câu chuyện */}
-      <section className="relative mx-4 overflow-hidden rounded-[2rem] px-6 py-20 sm:mx-6 sm:py-24 lg:rounded-[2.5rem]">
-        <Image
-          src="/images/hero-page.webp"
-          alt="Hoạt động thiện nguyện Hiển Linh"
-          fill
-          className="object-cover"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-green-dark/90 to-brand-green/80" />
-        <Reveal className="relative mx-auto max-w-3xl text-center text-white">
-          <h2 className="text-3xl font-bold">
+      {/* Section 4: Câu chuyện — khung ảnh nở rộng dần khi cuộn tới */}
+      <section className="relative md:flex md:min-h-[44rem] md:items-end md:justify-center md:pb-10">
+        <div className="photo-grow relative h-80 overflow-hidden md:absolute md:inset-0 md:h-auto">
+          <Image
+            src="/images/hero-page.webp"
+            alt="Các em nhỏ nhận thiệp cùng người lớn tuổi trong hoạt động thiện nguyện của Hiển Linh"
+            fill
+            className="object-cover md:object-[center_85%]"
+            sizes="100vw"
+          />
+        </div>
+        <Reveal className="relative mx-8 -mt-12 max-w-3xl rounded-3xl bg-white p-6 text-center shadow-xl shadow-black/15 md:mx-10 md:mt-0">
+          <h2 className="text-balance text-2xl font-bold text-brand-green sm:text-3xl">
             Lắng Nghe, Thấu Cảm, Lan Tỏa Yêu Thương
           </h2>
-          <p className="mt-4 text-white/90">
+          <p className="mt-3 text-sm text-zinc-600">
             Mỗi hành trình yêu thương đều bắt đầu từ một trái tim biết lắng
             nghe, cảm thông và sẵn sàng đón nhận những thách đố của thời đại để
             cùng lan tỏa tình yêu thương và hy vọng.
           </p>
-          <Link
-            href="/about"
-            className="mt-6 inline-block rounded-full border border-white px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-white hover:text-brand-green"
-          >
-            Về chúng tôi
-          </Link>
+          <div className="mt-5 flex flex-wrap justify-center gap-3 text-sm font-semibold">
+            <Link href="/thiep" className="rounded-full bg-brand-orange px-6 py-3 text-white transition-colors duration-300 hover:bg-brand-orange-dark">
+              Gửi thiệp yêu thương
+            </Link>
+            <Link href="/about" className="rounded-full border border-brand-green/30 px-6 py-3 text-brand-green transition-colors duration-300 hover:border-brand-green">
+              Về chúng tôi
+            </Link>
+          </div>
         </Reveal>
       </section>
 

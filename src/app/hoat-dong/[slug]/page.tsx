@@ -59,7 +59,7 @@ export default async function ProgramPage({
 
   return (
     <div>
-      <PageHero title={program.name} crumbs={[{ label: "Lĩnh Vực Hoạt Động", href: "/hoat-dong" }, { label: program.name }]} imageSrc={image} />
+      <PageHero title={program.name} crumbs={[{ label: "Lĩnh Vực Hoạt Động", href: "/hoat-dong" }, { label: program.name }]} imageSrc={image} morphName={`linh-vuc-${program.slug}`} />
 
       <Reveal className="mx-auto block max-w-3xl px-6 py-16">
         <article>

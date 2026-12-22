@@ -19,6 +19,12 @@ export const metadata: Metadata = {
   },
   description:
     "Doanh Nghiệp Xã Hội Hiển Linh đồng hành cùng người yếu thế qua Giáo dục, Y tế, Lưu trú, Tâm lý và các hoạt động thiện nguyện.",
+  openGraph: {
+    siteName: "DNXH Hiển Linh",
+    locale: "vi_VN",
+    type: "website",
+    images: ["/images/chia-se.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

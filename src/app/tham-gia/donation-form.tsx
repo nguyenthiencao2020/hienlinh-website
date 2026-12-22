@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, type FormEvent } from "react";
 import { submitDonationIntent } from "./actions";
-import { INPUT_CLASS, SUBMIT_CLASS, SUCCESS_CLASS } from "@/lib/form-styles";
+import { FormHeart, HeartThanks, useFormProgress } from "@/components/form-heart";
+import { INPUT_CLASS, SUBMIT_CLASS } from "@/lib/form-styles";
 
 const PRESET_AMOUNTS = ["100000", "200000", "500000", "1000000"];
 
@@ -10,10 +11,14 @@ export function DonationForm() {
   const [isPending, startTransition] = useTransition();
   const [state, setState] = useState<"idle" | "success" | "error">("idle");
   const [error, setError] = useState("");
+  const { progress, onInput } = useFormProgress();
   const [amount, setAmount] = useState("100000");
   const [customAmount, setCustomAmount] = useState("");
 
-  function handleSubmit(formData: FormData) {
+  // Dùng onSubmit thay cho action để biểu mẫu không bị xóa trắng khi gửi lỗi.
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
     const value = amount === "custom" ? customAmount : amount;
     if (amount === "custom" && !(Number(value) > 0)) {
       setState("error");
@@ -34,14 +39,12 @@ export function DonationForm() {
 
   if (state === "success") {
     return (
-      <div className={SUCCESS_CLASS}>
-        Cảm ơn tấm lòng của bạn! Chúng tôi sẽ liên hệ để xác nhận và hướng dẫn cách đóng góp.
-      </div>
+      <HeartThanks>Cảm ơn tấm lòng của bạn! Chúng tôi sẽ liên hệ để xác nhận và hướng dẫn cách đóng góp.</HeartThanks>
     );
   }
 
   return (
-    <form action={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} onInput={onInput} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <input
           name="full_name"
@@ -108,6 +111,7 @@ export function DonationForm() {
       </div>
 
       {state === "error" && <p className="text-sm text-red-600">{error}</p>}
+      <div className="flex items-center gap-4">
       <button
         type="submit"
         disabled={isPending}
@@ -115,6 +119,8 @@ export function DonationForm() {
       >
         {isPending ? "Đang gửi..." : "Ủng hộ ngay"}
       </button>
+        <FormHeart progress={progress} />
+      </div>
     </form>
   );
 }

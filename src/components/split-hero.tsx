@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "@/components/fade-image";
+import { LightTouch } from "@/components/light-touch";
+import { PhotoMorph } from "@/components/photo-morph";
 
 const SIZES = {
   lg: { grid: "lg:min-h-[640px]", text: "py-12 lg:py-16", image: "h-80 sm:h-[26rem]", curve: "rounded-bl-[7rem] lg:rounded-bl-[20rem]" },
@@ -14,12 +16,18 @@ export function SplitHero({
   imageAlt = "",
   imagePosition = "center",
   size = "sm",
+  morphName,
+  lightTouch = false,
   children,
 }: {
   imageSrc: string;
   imageAlt?: string;
   imagePosition?: string;
   size?: keyof typeof SIZES;
+  /** Trùng tên với ảnh trên thẻ để ảnh "bay" từ thẻ sang hero. */
+  morphName?: string;
+  /** Bật hiệu ứng "Chạm để thắp sáng" (Trang Chủ). */
+  lightTouch?: boolean;
   children: ReactNode;
 }) {
   const s = SIZES[size];
@@ -31,17 +39,20 @@ export function SplitHero({
       >
         {children}
       </div>
-      <div className={`relative overflow-hidden bg-brand-green/10 ${s.image} lg:h-auto ${s.curve}`}>
+      <PhotoMorph name={morphName}>
+      <div className={`relative overflow-hidden bg-brand-green/10 ${s.image} lg:h-auto ${s.curve} ${morphName ? "" : "hero-open"}`}>
         <Image
           src={imageSrc}
           alt={imageAlt}
           fill
           priority
-          className="animate-kenburns object-cover"
+          className={`object-cover ${lightTouch ? "" : "animate-kenburns"}`}
           style={{ objectPosition: imagePosition }}
           sizes="(min-width: 1024px) 55vw, 100vw"
         />
+        {lightTouch && <LightTouch src={imageSrc} position={imagePosition} />}
       </div>
+      </PhotoMorph>
     </section>
   );
 }

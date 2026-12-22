@@ -69,14 +69,15 @@ export default async function AboutPage() {
     <div>
       <PageHero title="Về Chúng Tôi" crumbs={[{ label: "Về Chúng Tôi" }]} />
 
-      <section className="overflow-hidden px-6 py-16">
+      {/* overflow-clip (không phải hidden) để hiệu ứng theo nhịp cuộn hoạt động. */}
+      <section className="overflow-clip px-6 py-16">
         <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1fr_1.1fr_0.9fr] lg:items-center">
           <Reveal>
             <p className="text-sm font-semibold uppercase tracking-wide text-brand-brown">
               — Về chúng tôi
             </p>
             <h2 className="mt-2 text-2xl font-bold text-brand-green">Câu Chuyện Của Chúng Tôi</h2>
-            <p className="mt-4 text-justify text-sm leading-relaxed text-zinc-600">
+            <p className="light-read mt-4 text-justify text-sm leading-relaxed">
               Khởi đi từ tinh thần lắng nghe những dấu chỉ của thời đại, chúng
               tôi nhận ra rằng có rất nhiều người cần một môi trường an toàn để
               được phát triển toàn diện. Tại môi trường này, không chỉ cần
@@ -84,7 +85,7 @@ export default async function AboutPage() {
               hướng đi bền vững của một tổ chức, cung cấp dịch vụ chuyên
               nghiệp và minh bạch.
             </p>
-            <p className="mt-4 text-justify text-sm leading-relaxed text-zinc-600">
+            <p className="light-read mt-4 text-justify text-sm leading-relaxed">
               Vì thế, lấy tinh thần Kitô giáo làm nền tảng, DNXH Hiển Linh hình
               thành hầu kết nối các lĩnh vực Giáo dục, Y tế, Tâm lý và Lưu trú;
               tạo nên một hệ sinh thái nhằm đồng hành toàn diện với con người,
