@@ -4,9 +4,9 @@ import { HeroWaves } from "@/components/hero-waves";
 import { PhotoMorph } from "@/components/photo-morph";
 
 const SIZES = {
-  lg: { grid: "lg:min-h-[640px]", text: "py-12 lg:pb-52 lg:pt-10", image: "h-96 sm:h-[30rem]", wave: "h-28 sm:h-36 lg:h-56", curve: "rounded-bl-[7rem] lg:rounded-bl-[20rem]" },
-  md: { grid: "lg:min-h-[500px]", text: "py-10 lg:pb-44 lg:pt-10", image: "h-80 sm:h-[26rem]", wave: "h-24 sm:h-32 lg:h-48", curve: "rounded-bl-[6rem] lg:rounded-bl-[15rem]" },
-  sm: { grid: "lg:min-h-[400px]", text: "py-10 lg:pb-40 lg:pt-10", image: "h-72 sm:h-96", wave: "h-24 sm:h-32 lg:h-44", curve: "rounded-bl-[5rem] lg:rounded-bl-[12rem]" },
+  lg: { grid: "lg:min-h-[640px]", text: "py-12 lg:pb-48 lg:pt-10", image: "h-96 sm:h-[30rem]", wave: "h-24 sm:h-32 lg:h-48", curve: "rounded-bl-[7rem] lg:rounded-bl-[20rem]" },
+  md: { grid: "lg:min-h-[500px]", text: "py-10 lg:pb-44 lg:pt-10", image: "h-80 sm:h-[26rem]", wave: "h-20 sm:h-28 lg:h-40", curve: "rounded-bl-[6rem] lg:rounded-bl-[15rem]" },
+  sm: { grid: "lg:min-h-[400px]", text: "py-10 lg:pb-36 lg:pt-10", image: "h-72 sm:h-96", wave: "h-20 sm:h-28 lg:h-36", curve: "rounded-bl-[5rem] lg:rounded-bl-[12rem]" },
 };
 
 // Khung hero dùng chung mọi trang: chữ bên trái trên nền kem, ảnh lớn tràn sát
