@@ -27,7 +27,7 @@ export default async function ProgramsPage() {
             <p className="inline-block rounded-full bg-brand-mint/70 px-4 py-1.5 text-sm font-semibold text-brand-green">
               Sứ mệnh và hoạt động
             </p>
-            <h2 className="mt-4 text-3xl font-bold text-brand-green-dark sm:text-4xl">Các lĩnh vực hoạt động</h2>
+            <h2 className="mt-4 text-3xl font-bold text-brand-green sm:text-4xl">Các lĩnh vực hoạt động</h2>
             <p className="mt-3 max-w-2xl text-zinc-600">
               Hành trình bền bỉ mang lại tri thức, sức khỏe, sự bình an và hơi ấm tình người cho từng mảnh đời.
             </p>

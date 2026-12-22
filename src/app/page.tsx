@@ -41,7 +41,7 @@ export default async function Home() {
         <span className="reveal is-visible rounded-full bg-brand-green/10 px-4 py-2 text-sm font-semibold text-brand-green">
           {SITE.fullName}
         </span>
-        <h1 className="reveal is-visible mt-5 text-4xl font-bold leading-[1.15] tracking-tight text-brand-green-dark sm:text-5xl xl:text-[4rem]">
+        <h1 className="reveal is-visible mt-5 text-4xl font-bold leading-[1.15] tracking-tight text-brand-green sm:text-5xl xl:text-[4rem]">
           Nơi Ánh Sáng <br />
           <span className="text-brand-brown">Chạm</span> Trái Tim
         </h1>
