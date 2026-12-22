@@ -213,14 +213,6 @@ body {
   }
 }
 
-/* Lĩnh vực xếp chồng khi cuộn. */
-@media (height >= 44rem) {
-  .stack-card {
-    position: sticky;
-    top: calc(6.5rem + var(--i) * 0.9rem);
-  }
-}
-
 /* Đoạn văn sáng dần từng dòng theo nhịp cuộn. Màu chưa sáng vẫn đủ đọc. */
 .light-read {
   color: var(--brand-green-dark);
