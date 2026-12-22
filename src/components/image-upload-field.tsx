@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
+import { shrinkImage } from "@/lib/shrink-image";
 import { createClient } from "@/lib/supabase/client";
 
 export function ImageUploadField({
@@ -21,11 +22,12 @@ export function ImageUploadField({
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   async function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const picked = e.target.files?.[0];
+    if (!picked) return;
 
     setUploading(true);
     setError("");
+    const file = await shrinkImage(picked);
     const supabase = createClient();
     const path = `${folder}/${Date.now()}-${file.name}`;
     const { error: uploadError } = await supabase.storage.from("media").upload(path, file);

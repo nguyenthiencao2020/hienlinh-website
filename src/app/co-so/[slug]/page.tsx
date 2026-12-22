@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "@/components/fade-image";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -131,7 +131,7 @@ export default async function FacilityPage({
       </SplitHero>
 
       <section className="relative overflow-hidden px-6 py-16 sm:py-20">
-        <div aria-hidden className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-brand-green/5 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -left-32 top-10 h-80 w-80 bg-[radial-gradient(closest-side,rgb(0_102_62/0.06),transparent)]" />
         <div className="relative mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_360px] lg:gap-14">
           <div>
             <Reveal>

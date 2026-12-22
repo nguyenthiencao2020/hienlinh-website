@@ -1,4 +1,4 @@
-import Image from "@/components/fade-image";
+import Image from "next/image";
 import Link from "next/link";
 import { LeafIcon } from "@/components/icons";
 import { PhotoMorph } from "@/components/photo-morph";

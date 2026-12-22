@@ -31,9 +31,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="vi" className={`h-full antialiased ${beVietnamPro.variable}`}>
       <body className="min-h-full flex flex-col bg-background text-zinc-900">
-        <noscript>
-          <style>{`.reveal, .fade-img { opacity: 1 !important; }`}</style>
-        </noscript>
         <SiteHeader />
         <main className="page-fade flex-1">
           <ViewTransition>{children}</ViewTransition>

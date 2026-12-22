@@ -101,19 +101,6 @@ body {
   }
 }
 
-@keyframes kenburns {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.08);
-  }
-}
-
-.animate-kenburns {
-  animation: kenburns 16s ease-out forwards;
-}
-
 @keyframes fade-in-up {
   from {
     opacity: 0;
@@ -125,12 +112,14 @@ body {
   }
 }
 
-.reveal {
+/* Nội dung mặc định luôn hiện; chỉ phần nằm dưới màn hình mới được ẩn (is-waiting)
+   sau khi mã trang đã chạy, nên không bao giờ phải chờ mã mới thấy nội dung. */
+.reveal.is-waiting {
   opacity: 0;
 }
 
 .reveal.is-visible {
-  animation: fade-in-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fade-in-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .prose div[data-youtube-video] iframe,
@@ -148,21 +137,12 @@ body {
   outline-offset: 2px;
 }
 
-.fade-img {
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-
-.fade-img[data-loaded="true"] {
-  opacity: 1;
-}
-
 /* ===== Hiệu ứng riêng từng trang (đều tắt khi máy bật giảm chuyển động) ===== */
 
 /* Ảnh hero mở ra theo đường cong từ góc trên bên phải. */
 @keyframes hero-open {
   from {
-    clip-path: circle(12% at 100% 0);
+    clip-path: circle(55% at 100% 0);
   }
   to {
     clip-path: circle(150% at 100% 0);
@@ -170,7 +150,7 @@ body {
 }
 
 .hero-open {
-  animation: hero-open 1.1s cubic-bezier(0.33, 1, 0.68, 1) backwards;
+  animation: hero-open 0.7s cubic-bezier(0.33, 1, 0.68, 1) backwards;
 }
 
 /* Dải sóng chân hero dâng lên một lần khi mở trang. */
@@ -195,8 +175,7 @@ body {
 }
 
 .sun-sweep {
-  background: linear-gradient(105deg, transparent 20%, rgb(255 205 130 / 0.55) 50%, transparent 80%);
-  mix-blend-mode: screen;
+  background: linear-gradient(105deg, transparent 20%, rgb(255 205 130 / 0.4) 50%, transparent 80%);
   animation: sun-sweep 2.2s 0.7s ease-in-out both;
 }
 
@@ -368,17 +347,10 @@ html:has(.photo-dialog[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-kenburns {
-    animation: none;
-  }
-  .reveal,
-  .reveal.is-visible {
+  .reveal:is(.is-waiting, .is-visible) {
     opacity: 1;
     animation: none;
     transform: none;
-  }
-  .fade-img {
-    transition: none;
   }
   .program-panel,
   .program-panel-detail {

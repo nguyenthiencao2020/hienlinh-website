@@ -1,4 +1,4 @@
-import Image from "@/components/fade-image";
+import Image from "next/image";
 import Link from "next/link";
 import { MapPinIcon } from "@/components/icons";
 import { PhotoMorph } from "@/components/photo-morph";
@@ -32,7 +32,7 @@ export function FacilityCard({ facility, programName }: { facility: Facility; pr
       </PhotoMorph>
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent transition-opacity duration-300" />
       {programName && (
-        <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-brand-green shadow-sm backdrop-blur">
+        <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-brand-green shadow-sm">
           {programName}
         </span>
       )}

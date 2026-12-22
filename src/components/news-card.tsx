@@ -1,4 +1,4 @@
-import Image from "@/components/fade-image";
+import Image from "next/image";
 import Link from "next/link";
 import { PhotoMorph } from "@/components/photo-morph";
 import type { NewsPost } from "@/lib/types";

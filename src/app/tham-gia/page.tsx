@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import Image from "@/components/fade-image";
+import Image from "next/image";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { HeartIcon, UsersIcon } from "@/components/icons";
@@ -83,7 +83,7 @@ export default async function JoinPage() {
 
       {/* Tình nguyện */}
       <section id="tinh-nguyen" className="relative scroll-mt-24 overflow-hidden px-6 py-16 sm:py-20">
-        <div aria-hidden className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-brand-green/5 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -left-32 top-20 h-80 w-80 bg-[radial-gradient(closest-side,rgb(0_102_62/0.06),transparent)]" />
         <div className="relative mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-start">
           <Reveal>
             <p className="text-sm font-semibold uppercase tracking-wide text-brand-brown">Tình nguyện</p>

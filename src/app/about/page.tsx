@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "@/components/fade-image";
+import Image from "next/image";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { createPublicClient } from "@/lib/supabase/public";

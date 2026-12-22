@@ -17,12 +17,11 @@ export function Reveal({
     const el = ref.current;
     if (!el) return;
 
-    const reveal = () => el.classList.add("is-visible");
+    // Phần đã nằm trong màn hình thì để hiện nguyên, không ẩn rồi hiện lại.
+    if (typeof IntersectionObserver === "undefined" || el.getBoundingClientRect().top < window.innerHeight) return;
 
-    if (typeof IntersectionObserver === "undefined") {
-      reveal();
-      return;
-    }
+    el.classList.add("is-waiting");
+    const reveal = () => el.classList.replace("is-waiting", "is-visible");
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -31,7 +30,7 @@ export function Reveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.15 },
+      { rootMargin: "0px 0px 10% 0px" },
     );
     observer.observe(el);
 

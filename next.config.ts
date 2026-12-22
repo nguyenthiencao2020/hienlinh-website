@@ -10,6 +10,14 @@ try {
 }
 
 const nextConfig: NextConfig = {
+  // Ảnh trong /public ít thay đổi: cho trình duyệt giữ lại 1 ngày thay vì hỏi
+  // máy chủ mỗi lần chuyển trang. Muốn đổi ảnh ngay thì đặt tên tệp mới.
+  headers: async () => [
+    {
+      source: "/images/:path*",
+      headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+    },
+  ],
   images: {
     remotePatterns: supabaseHostname
       ? [{ protocol: "https", hostname: supabaseHostname }]
