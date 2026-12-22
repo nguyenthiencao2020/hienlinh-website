@@ -5,6 +5,7 @@ import { Reveal } from "@/components/reveal";
 import { HeartIcon, UsersIcon } from "@/components/icons";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { Partner, Program } from "@/lib/types";
+import { SITE } from "@/lib/site-config";
 import { VolunteerForm } from "./volunteer-form";
 import { DonationForm } from "./donation-form";
 
@@ -18,6 +19,13 @@ const ACTIVITIES = [
   "Tổ chức hoạt động thiện nguyện, gây quỹ",
   "Tham gia các chương trình tư vấn, hỗ trợ tâm lý",
   "Và nhiều hoạt động ý nghĩa khác",
+];
+
+const BANK_ROWS = [
+  { label: "Tên tài khoản", value: SITE.bank.accountName },
+  { label: "Số tài khoản", value: SITE.bank.accountNumber },
+  { label: "Ngân hàng – chi nhánh", value: SITE.bank.bankName },
+  { label: "Nội dung chuyển khoản", value: SITE.bank.transferNote },
 ];
 
 const WAYS = [
@@ -60,7 +68,7 @@ export default async function JoinPage() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs font-medium uppercase tracking-wide text-zinc-400">{label}</span>
-                  <span className="mt-0.5 block text-[15px] font-semibold text-zinc-800">{value}</span>
+                  <span className="mt-0.5 block text-sm font-semibold text-zinc-800">{value}</span>
                   <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brand-orange">
                     {action}
                     <span className="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
@@ -133,6 +141,29 @@ export default async function JoinPage() {
               <p>
                 Sau khi bạn gửi thông tin, Hiển Linh sẽ liên hệ lại để xác nhận và hướng dẫn cách đóng góp.
               </p>
+            </div>
+
+            <div className="mt-6 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
+              <h3 className="text-lg font-bold text-brand-green">Thông Tin Chuyển Khoản</h3>
+              <div className="mt-4 flex flex-col gap-6 sm:flex-row">
+                <dl className="flex-1 space-y-3">
+                  {BANK_ROWS.map(({ label, value }) => (
+                    <div key={label}>
+                      <dt className="text-xs text-zinc-500">{label}</dt>
+                      <dd className={value ? "font-semibold text-zinc-800" : "italic text-zinc-500"}>
+                        {value || "Đang cập nhật"}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="relative flex h-40 w-40 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-dashed border-zinc-300 bg-zinc-50 p-4 text-center text-xs text-zinc-500">
+                  {SITE.bank.qrImage ? (
+                    <Image src={SITE.bank.qrImage} alt="Mã QR chuyển khoản ủng hộ" fill className="object-contain" sizes="160px" />
+                  ) : (
+                    "Mã QR đang cập nhật"
+                  )}
+                </div>
+              </div>
             </div>
           </Reveal>
 

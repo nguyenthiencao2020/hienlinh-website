@@ -88,11 +88,11 @@ export default async function NewsDetailPage({
           <h2 className="mt-6 text-2xl font-bold text-brand-green sm:text-3xl">{post.title}</h2>
           {isRichHtml(post.content) ? (
             <div
-              className="prose prose-zinc mt-6 max-w-none text-justify prose-headings:text-brand-green prose-a:text-brand-green prose-img:rounded-2xl prose-blockquote:border-brand-green"
+              className="prose prose-lg prose-zinc mt-6 max-w-none text-justify prose-headings:text-brand-green prose-a:text-brand-green prose-img:rounded-2xl prose-blockquote:border-brand-green"
               dangerouslySetInnerHTML={{ __html: sanitizeRichText(post.content) }}
             />
           ) : (
-            <div className="prose prose-zinc mt-6 max-w-none whitespace-pre-wrap text-justify">
+            <div className="prose prose-lg prose-zinc mt-6 max-w-none whitespace-pre-wrap text-justify">
               {post.content}
             </div>
           )}

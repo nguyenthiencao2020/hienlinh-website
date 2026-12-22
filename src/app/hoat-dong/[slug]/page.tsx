@@ -66,7 +66,7 @@ export default async function ProgramPage({
           </p>
           <p className="mt-4 text-lg text-zinc-600">{program.summary}</p>
           {program.content && (
-            <div className="prose prose-zinc mt-8 max-w-none whitespace-pre-wrap text-justify">{program.content}</div>
+            <div className="prose prose-lg prose-zinc mt-8 max-w-none whitespace-pre-wrap text-justify">{program.content}</div>
           )}
           <Link
             href={`/tham-gia?linh-vuc=${program.slug}`}

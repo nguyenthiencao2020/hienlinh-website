@@ -32,7 +32,7 @@ export function SiteHeader() {
     >
       <div
         className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 transition-all duration-300 ${
-          scrolled ? "py-1.5" : "py-3"
+          scrolled ? "py-3.5" : "py-6"
         }`}
       >
         <Link href="/" className="transition-transform hover:scale-[1.03]">
@@ -42,10 +42,10 @@ export function SiteHeader() {
             width={160}
             height={74}
             priority
-            className={`w-auto transition-all duration-300 ${scrolled ? "h-9" : "h-11"}`}
+            className={`w-auto transition-all duration-300 ${scrolled ? "h-10" : "h-12"}`}
           />
         </Link>
-        <nav className="hidden items-center gap-6 text-sm font-medium text-zinc-700 lg:flex">
+        <nav className="hidden items-center gap-5 whitespace-nowrap text-sm xl:gap-7 font-medium text-zinc-700 lg:flex">
           {MAIN_NAV.map((item) => {
             const active = isActive(pathname, item.href);
             return (
@@ -72,7 +72,7 @@ export function SiteHeader() {
           </Link>
           <Link
             href="/tham-gia#quyen-gop"
-            className="flex items-center gap-1.5 rounded-full bg-brand-orange px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:scale-105 hover:bg-brand-orange-dark hover:shadow-lg hover:shadow-brand-orange/30"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-orange px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:scale-105 hover:bg-brand-orange-dark hover:shadow-lg hover:shadow-brand-orange/30"
           >
             <HeartIcon className="h-3.5 w-3.5" />
             Quyên Góp
@@ -96,7 +96,7 @@ export function SiteHeader() {
       </div>
       <nav
         className={`overflow-hidden border-t border-black/5 bg-white transition-all duration-300 lg:hidden ${
-          menuOpen ? "max-h-96 opacity-100" : "max-h-0 border-transparent opacity-0"
+          menuOpen ? "max-h-[28rem] opacity-100" : "max-h-0 border-transparent opacity-0"
         }`}
       >
         <ul className="mx-auto max-w-7xl px-6 py-2">

@@ -1,4 +1,4 @@
-import { NewsCard, NewsFeatureCard } from "@/components/news-card";
+import { NewsCard, NewsFeatureCard, NewsRowCard } from "@/components/news-card";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
@@ -44,10 +44,13 @@ export default async function NewsListPage({
 
   const { data: news, count } = await query.returns<NewsPost[]>();
   const totalPages = Math.max(1, Math.ceil((count ?? 0) / PAGE_SIZE));
-  // Trang đầu của mục "Tin Tức Mới Nhất": bài mới nhất hiển thị lớn.
-  const showFeature = page === 1 && !activeTab && (news?.length ?? 0) > 1;
-  const feature = showFeature ? news![0] : null;
-  const rest = (showFeature ? news!.slice(1) : news) ?? [];
+  // Trang đầu của mục "Tin Tức Mới Nhất": bài mới nhất hiển thị lớn bên trái,
+  // 2 bài kế tiếp xếp dọc bên phải, phần còn lại xếp lưới 3 cột bên dưới.
+  const posts = news ?? [];
+  const showFeature = page === 1 && !activeTab && posts.length >= 3;
+  const feature = showFeature ? posts[0] : null;
+  const side = showFeature ? posts.slice(1, 3) : [];
+  const rest = showFeature ? posts.slice(3) : posts;
 
   const pageHref = (p: number) => {
     const q = new URLSearchParams();
@@ -62,7 +65,7 @@ export default async function NewsListPage({
       <PageHero title="Tin Tức & Sự Kiện" crumbs={[{ label: "Tin Tức" }]} />
 
       <section className="px-6 py-16">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-7xl">
           <div className="flex flex-wrap gap-2">
             {TABS.map((tab) => (
               <Link
@@ -80,19 +83,30 @@ export default async function NewsListPage({
           </div>
 
           {feature && (
-            <Reveal className="mt-8 block">
-              <NewsFeatureCard post={feature} />
-            </Reveal>
+            <div className="mt-8 grid gap-6 lg:grid-cols-2">
+              <Reveal>
+                <NewsFeatureCard post={feature} />
+              </Reveal>
+              <div className="grid gap-6">
+                {side.map((post, i) => (
+                  <Reveal key={post.id} delay={(i + 1) * 80}>
+                    <NewsRowCard post={post} />
+                  </Reveal>
+                ))}
+              </div>
+            </div>
           )}
 
-          <div className="mt-8 flex flex-wrap justify-center gap-6">
-            {rest.map((post, i) => (
-              <Reveal key={post.id} delay={(i % 3) * 70} className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
-                <NewsCard post={post} />
-              </Reveal>
-            ))}
-          </div>
-          {!news?.length && (
+          {rest.length > 0 && (
+            <div className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-3 ${feature ? "mt-6" : "mt-8"}`}>
+              {rest.map((post, i) => (
+                <Reveal key={post.id} delay={(i % 3) * 70}>
+                  <NewsCard post={post} />
+                </Reveal>
+              ))}
+            </div>
+          )}
+          {!posts.length && (
             <div className="mt-8 rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 px-6 py-12 text-center text-zinc-500">
               {activeTab ? "Chưa có bài viết nào trong mục này." : "Chưa có bài viết nào được đăng."}
               {activeTab && (

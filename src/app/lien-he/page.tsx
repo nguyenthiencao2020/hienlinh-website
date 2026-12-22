@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
-import { FacebookIcon, MailIcon, MapPinIcon, PhoneIcon, SendIcon, YoutubeIcon } from "@/components/icons";
+import { MailIcon, MapPinIcon, PhoneIcon, SendIcon } from "@/components/icons";
 import { createPublicClient } from "@/lib/supabase/public";
 import { mapsSearchUrl } from "@/lib/maps";
+import { SocialLinks } from "@/components/social-links";
 import { FacilityCard } from "@/components/facility-card";
 import { SITE } from "@/lib/site-config";
 import type { Facility, Program } from "@/lib/types";
@@ -11,11 +12,6 @@ import { ContactForm } from "./contact-form";
 
 export const metadata = { title: "Liên Hệ" };
 export const revalidate = 60;
-
-const socials = [
-  { href: SITE.socials.facebook, label: "Facebook", Icon: FacebookIcon },
-  { href: SITE.socials.youtube, label: "YouTube", Icon: YoutubeIcon },
-].filter((s) => s.href);
 
 const CHANNELS = [
   {
@@ -70,7 +66,7 @@ export default async function ContactPage() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs font-medium uppercase tracking-wide text-zinc-400">{label}</span>
-                  <span className="mt-0.5 block text-[15px] font-semibold leading-snug text-zinc-800">{value}</span>
+                  <span className="mt-0.5 block text-sm font-semibold leading-snug text-zinc-800">{value}</span>
                   <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brand-orange">
                     {action}
                     <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
@@ -100,23 +96,10 @@ export default async function ContactPage() {
             <div className="mt-6">
               <ContactForm />
             </div>
-            {socials.length > 0 && (
-              <div className="mt-6 flex items-center gap-3 border-t border-zinc-100 pt-5 text-sm text-zinc-500">
-                Theo dõi Hiển Linh:
-                {socials.map(({ href, label, Icon }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-orange text-white transition-transform hover:scale-110"
-                  >
-                    <Icon className="h-4 w-4" />
-                  </a>
-                ))}
-              </div>
-            )}
+            <div className="mt-6 flex items-center gap-3 border-t border-zinc-100 pt-5 text-sm text-zinc-500">
+              Theo dõi Hiển Linh:
+              <SocialLinks className="bg-brand-orange text-white" hoverClassName="transition-transform hover:scale-110" />
+            </div>
           </Reveal>
 
           <Reveal delay={120} className="flex min-h-[420px] flex-col overflow-hidden rounded-2xl bg-white shadow-lg shadow-zinc-900/5 ring-1 ring-zinc-200">
