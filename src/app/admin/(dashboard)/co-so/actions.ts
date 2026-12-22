@@ -39,6 +39,7 @@ export async function createFacility(formData: FormData) {
   revalidatePath("/hoat-dong");
   revalidatePath("/hoat-dong/[slug]", "page");
   revalidatePath("/co-so/[slug]", "page");
+  revalidatePath("/lien-he");
   revalidatePath("/admin/co-so");
   redirect("/admin/co-so");
 }
@@ -58,6 +59,7 @@ export async function updateFacility(id: string, formData: FormData) {
   revalidatePath("/hoat-dong");
   revalidatePath("/hoat-dong/[slug]", "page");
   revalidatePath("/co-so/[slug]", "page");
+  revalidatePath("/lien-he");
   revalidatePath("/admin/co-so");
   redirect("/admin/co-so");
 }
@@ -71,5 +73,6 @@ export async function deleteFacility(id: string) {
   revalidatePath("/hoat-dong");
   revalidatePath("/hoat-dong/[slug]", "page");
   revalidatePath("/co-so/[slug]", "page");
+  revalidatePath("/lien-he");
   revalidatePath("/admin/co-so");
 }

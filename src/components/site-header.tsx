@@ -8,6 +8,8 @@ import { MAIN_NAV, SITE } from "@/lib/site-config";
 import { HeartIcon, SearchIcon } from "./icons";
 
 function isActive(pathname: string, href: string) {
+  // Trang từng cơ sở (/co-so/...) nằm trong mục Lĩnh Vực Hoạt Động.
+  if (href === "/hoat-dong" && pathname.startsWith("/co-so/")) return true;
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
 

@@ -75,11 +75,15 @@ export function SiteFooter() {
             </li>
             <li className="flex items-center gap-2">
               <PhoneIcon className="h-4 w-4 shrink-0 text-brand-orange-light" />
-              {SITE.phone}
+              <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="hover:text-white">
+                {SITE.phone}
+              </a>
             </li>
             <li className="flex items-center gap-2">
               <MailIcon className="h-4 w-4 shrink-0 text-brand-orange-light" />
-              {SITE.email}
+              <a href={`mailto:${SITE.email}`} className="hover:text-white">
+                {SITE.email}
+              </a>
             </li>
             <li className="flex items-center gap-2">
               <GlobeIcon className="h-4 w-4 shrink-0 text-brand-orange-light" />
