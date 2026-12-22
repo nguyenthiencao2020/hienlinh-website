@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
+import { SiteMapDiagram } from "@/components/site-map-diagram";
 
 export const metadata = {
   title: "Hướng Dẫn Sử Dụng Trang Quản Trị",
@@ -104,7 +105,10 @@ export default function HuongDanPage() {
 
         <nav className="mt-8 rounded-xl border border-zinc-200 bg-white/70 p-5">
           <p className="text-sm font-semibold text-zinc-800">Nội dung</p>
-          <ol className="mt-3 grid gap-1.5 text-sm sm:grid-cols-2">
+          <a href="#so-do" className="mt-3 inline-block text-sm text-brand-green hover:underline">
+            Sơ đồ website
+          </a>
+          <ol className="mt-1.5 grid gap-1.5 text-sm sm:grid-cols-2">
             {TOC.map((t, i) => (
               <li key={t.id}>
                 <a href={`#${t.id}`} className="text-brand-green hover:underline">
@@ -114,6 +118,13 @@ export default function HuongDanPage() {
             ))}
           </ol>
         </nav>
+
+        {/* Sơ đồ rộng hơn cột chữ trên máy tính. */}
+        <section className="mt-14 lg:relative lg:left-1/2 lg:w-[min(72rem,100vw-3rem)] lg:-translate-x-1/2">
+          <h2 id="so-do" className={h2}>Sơ đồ website</h2>
+          <p className={p}>Website có những trang nào và nằm ở đâu. Bấm vào tên trang để mở.</p>
+          <SiteMapDiagram />
+        </section>
 
         <section className="mt-14">
           <h2 id="dang-nhap" className={h2}>1. Đăng nhập</h2>
