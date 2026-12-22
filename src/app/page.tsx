@@ -36,7 +36,7 @@ export default async function Home() {
         imageSrc="/images/hero-home.webp"
         imageAlt="Tình nguyện viên Hiển Linh trò chuyện, lắng nghe cùng các bạn trẻ"
         imagePosition="70% center"
-        lightTouch
+        sunSweep
       >
         <span className="reveal is-visible rounded-full bg-brand-green/10 px-4 py-2 text-sm font-semibold text-brand-green">
           {SITE.fullName}
