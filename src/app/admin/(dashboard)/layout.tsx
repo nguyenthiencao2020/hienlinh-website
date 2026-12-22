@@ -7,7 +7,6 @@ const NAV = [
   { href: "/admin/tin-tuc", label: "Tin tức" },
   { href: "/admin/co-so", label: "Cơ sở" },
   { href: "/admin/tin-nhan", label: "Tin nhắn / Đăng ký" },
-  { href: "/admin/chuyen-anh", label: "Chuyển ảnh" },
   { href: "/huong-dan", label: "Hướng dẫn" },
 ];
 

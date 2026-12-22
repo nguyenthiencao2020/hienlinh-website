@@ -1,11 +1,7 @@
 import { createClient } from "@/lib/supabase/client";
 import { shrinkImage } from "@/lib/shrink-image";
 
-export const MEDIA_BUCKET = "media";
-
-// Ảnh có sẵn của website nằm ở media/site/... trên Supabase Storage, hiện ra tại
-// địa chỉ /images/... (xem rewrites trong next.config.ts).
-export const SITE_IMAGES_FOLDER = "site";
+const MEDIA_BUCKET = "media";
 
 /** Thu nhỏ rồi tải ảnh lên Supabase Storage, trả về địa chỉ công khai. */
 export async function uploadImage(picked: File, folder: string): Promise<string> {
