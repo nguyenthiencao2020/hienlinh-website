@@ -19,7 +19,7 @@ export default async function ProgramsPage() {
 
   return (
     <div>
-      <PageHero title="Lĩnh Vực Hoạt Động" crumbs={[{ label: "Lĩnh Vực Hoạt Động" }]} />
+      <PageHero title="Lĩnh Vực Hoạt Động" crumbs={[{ label: "Lĩnh Vực Hoạt Động" }]} imageSrc="/images/hero-hoat-dong.webp" />
 
       <section className="bg-gradient-to-b from-white to-brand-green/5 px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl">

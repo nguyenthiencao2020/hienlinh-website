@@ -62,7 +62,7 @@ export default async function NewsListPage({
 
   return (
     <div>
-      <PageHero title="Tin Tức & Sự Kiện" crumbs={[{ label: "Tin Tức" }]} />
+      <PageHero title="Tin Tức & Sự Kiện" crumbs={[{ label: "Tin Tức" }]} imageSrc="/images/hero-tin-tuc.webp" />
 
       <section className="px-6 py-16">
         <div className="mx-auto max-w-7xl">

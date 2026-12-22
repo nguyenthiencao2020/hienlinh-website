@@ -55,6 +55,7 @@ export default async function JoinPage() {
         title="Tham Gia Cùng Chúng Tôi"
         subtitle="Cùng chúng tôi thắp sáng hy vọng"
         crumbs={[{ label: "Tham Gia" }]}
+        imageSrc="/images/hero-tham-gia.webp"
       />
 
       {/* 2 cách tham gia: cùng kiểu dải với trang Liên Hệ */}

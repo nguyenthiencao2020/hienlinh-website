@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "@/components/fade-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/page-hero";
@@ -65,7 +64,7 @@ export default async function NewsDetailPage({
     <div>
       <PageHero
         title={post.title}
-        crumbs={[{ label: "Tin Tức", href: "/tin-tuc" }, { label: post.title }]}
+        crumbs={[{ label: "Tin Tức", href: "/tin-tuc" }, { label: "Bài viết" }]}
         imageSrc={post.cover_image_url || "/images/hero-page.webp"}
       />
       <Reveal className="mx-auto block max-w-3xl px-6 py-16">
@@ -80,12 +79,6 @@ export default async function NewsDetailPage({
               <span>{formatDate(post.published_at)}</span>
             )}
           </div>
-          {post.cover_image_url && (
-            <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-2xl">
-              <Image src={post.cover_image_url} alt={post.title} fill className="object-cover" sizes="768px" />
-            </div>
-          )}
-          <h2 className="mt-6 text-2xl font-bold text-brand-green sm:text-3xl">{post.title}</h2>
           {isRichHtml(post.content) ? (
             <div
               className="prose prose-lg prose-zinc mt-6 max-w-none text-justify prose-headings:text-brand-green prose-a:text-brand-green prose-img:rounded-2xl prose-blockquote:border-brand-green"

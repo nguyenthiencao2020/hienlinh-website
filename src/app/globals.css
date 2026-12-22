@@ -49,7 +49,7 @@ body {
   color: var(--foreground);
   font-size: var(--text-base);
   line-height: var(--text-base--line-height);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: var(--font-be-vietnam-pro), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 @keyframes kenburns {

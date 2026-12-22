@@ -1,0 +1,47 @@
+import type { ReactNode } from "react";
+import Image from "@/components/fade-image";
+
+const SIZES = {
+  lg: { grid: "lg:min-h-[640px]", text: "py-12 lg:pb-28 lg:pt-16", image: "h-80 sm:h-[26rem]", curve: "rounded-bl-[7rem] lg:rounded-bl-[20rem]" },
+  md: { grid: "lg:min-h-[500px]", text: "py-10 lg:py-14", image: "h-72 sm:h-96", curve: "rounded-bl-[6rem] lg:rounded-bl-[15rem]" },
+  sm: { grid: "lg:min-h-[400px]", text: "py-10 lg:pb-16 lg:pt-12", image: "h-60 sm:h-80", curve: "rounded-bl-[5rem] lg:rounded-bl-[12rem]" },
+};
+
+// Khung hero dùng chung mọi trang: chữ bên trái trên nền kem, ảnh lớn tràn sát
+// mép phải với góc dưới bo cong. Trên điện thoại ảnh nằm dưới chữ.
+export function SplitHero({
+  imageSrc,
+  imageAlt = "",
+  imagePosition = "center",
+  size = "sm",
+  children,
+}: {
+  imageSrc: string;
+  imageAlt?: string;
+  imagePosition?: string;
+  size?: keyof typeof SIZES;
+  children: ReactNode;
+}) {
+  const s = SIZES[size];
+  return (
+    <section className={`grid bg-brand-cream lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] ${s.grid}`}>
+      {/* Lề trái thẳng hàng với logo trên thanh menu (max-w-7xl + px-6). */}
+      <div
+        className={`flex min-w-0 flex-col items-start justify-center px-6 lg:pl-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] lg:pr-10 ${s.text}`}
+      >
+        {children}
+      </div>
+      <div className={`relative overflow-hidden bg-brand-green/10 ${s.image} lg:h-auto ${s.curve}`}>
+        <Image
+          src={imageSrc}
+          alt={imageAlt}
+          fill
+          priority
+          className="animate-kenburns object-cover"
+          style={{ objectPosition: imagePosition }}
+          sizes="(min-width: 1024px) 55vw, 100vw"
+        />
+      </div>
+    </section>
+  );
+}

@@ -49,12 +49,12 @@ export default async function ContactPage() {
 
   return (
     <div>
-      <PageHero title="Liên Hệ" crumbs={[{ label: "Liên Hệ" }]} />
+      <PageHero title="Liên Hệ" crumbs={[{ label: "Liên Hệ" }]} imageSrc="/images/about-story.webp" />
 
       {/* Kênh liên hệ: một dải thống nhất, 3 cột */}
       <section className="relative z-10 -mt-10 px-6">
         <Reveal className="mx-auto block max-w-6xl">
-          <div className="grid overflow-hidden rounded-2xl bg-white shadow-xl shadow-zinc-900/10 ring-1 ring-zinc-200/70 md:grid-cols-3 md:divide-x md:divide-zinc-100 max-md:divide-y max-md:divide-zinc-100">
+          <div className="grid overflow-hidden rounded-2xl bg-white shadow-xl shadow-zinc-900/10 ring-1 ring-zinc-200/70 lg:grid-cols-3 lg:divide-x lg:divide-zinc-100 max-lg:divide-y max-lg:divide-zinc-100">
             {CHANNELS.map(({ Icon, label, value, href, action, external }) => (
               <a
                 key={label}

@@ -3,6 +3,7 @@ import Image from "@/components/fade-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { SplitHero } from "@/components/split-hero";
 import { Reveal } from "@/components/reveal";
 import { HeartIcon, LeafIcon, MapPinIcon } from "@/components/icons";
 import { HIDDEN_FACILITIES_FILTER, FACILITY_PLACEHOLDER_INTROS } from "@/lib/facilities";
@@ -82,59 +83,48 @@ export default async function FacilityPage({
 
   return (
     <div>
-      <section className="relative flex min-h-[460px] items-end overflow-hidden sm:min-h-[540px]">
-        <Image
-          src={facilityCover(facility)}
-          alt={facility.name}
-          fill
-          priority
-          className="animate-kenburns object-cover"
-          sizes="100vw"
+      <SplitHero size="md" imageSrc={facilityCover(facility)} imageAlt={facility.name}>
+        <Breadcrumbs
+          className="reveal is-visible text-sm"
+          items={[
+            { label: "Lĩnh Vực Hoạt Động", href: "/hoat-dong" },
+            ...(program ? [{ label: program.name, href: `/hoat-dong/${program.slug}` }] : []),
+            { label: facility.name },
+          ]}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/10" />
-        <div className="relative mx-auto w-full max-w-6xl px-6 pb-12 pt-28 text-white">
-          <Breadcrumbs
-            className="reveal is-visible text-sm text-white/75"
-            items={[
-              { label: "Lĩnh Vực Hoạt Động", href: "/hoat-dong" },
-              ...(program ? [{ label: program.name, href: `/hoat-dong/${program.slug}` }] : []),
-              { label: facility.name },
-            ]}
-          />
-          {program && (
-            <Link
-              href={`/hoat-dong/${program.slug}`}
-              className="reveal is-visible mt-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-1.5 text-sm font-medium backdrop-blur-md transition-colors hover:bg-white/25"
-              style={{ animationDelay: "80ms" }}
-            >
-              <ProgramIcon className="h-4 w-4" />
-              {program.name}
-            </Link>
-          )}
-          <h1
-            className="reveal is-visible mt-4 max-w-3xl text-3xl font-bold leading-tight sm:text-5xl"
-            style={{ animationDelay: "160ms" }}
+        {program && (
+          <Link
+            href={`/hoat-dong/${program.slug}`}
+            className="reveal is-visible mt-5 inline-flex items-center gap-2 rounded-full bg-brand-green/10 px-4 py-2 text-sm font-semibold text-brand-green transition-colors hover:bg-brand-green/20"
+            style={{ animationDelay: "80ms" }}
           >
-            {facility.name}
-          </h1>
-          {locations.length > 0 && (
-            <ul
-              className="reveal is-visible mt-4 space-y-1.5 text-white/85"
-              style={{ animationDelay: "240ms" }}
-            >
-              {locations.map((loc, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <MapPinIcon className="mt-0.5 h-5 w-5 shrink-0" />
-                  <span>
-                    {loc.label && <strong className="font-semibold text-white">{loc.label}: </strong>}
-                    {loc.address}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </section>
+            <ProgramIcon className="h-4 w-4" />
+            {program.name}
+          </Link>
+        )}
+        <h1
+          className="reveal is-visible mt-4 text-balance text-4xl font-bold leading-tight tracking-tight text-brand-green-dark xl:text-5xl"
+          style={{ animationDelay: "160ms" }}
+        >
+          {facility.name}
+        </h1>
+        {locations.length > 0 && (
+          <ul
+            className="reveal is-visible mt-4 space-y-1.5 text-zinc-600"
+            style={{ animationDelay: "240ms" }}
+          >
+            {locations.map((loc, i) => (
+              <li key={i} className="flex items-start gap-2">
+                <MapPinIcon className="mt-1 h-5 w-5 shrink-0 text-brand-orange" />
+                <span>
+                  {loc.label && <strong className="font-semibold text-brand-green">{loc.label}: </strong>}
+                  {loc.address}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </SplitHero>
 
       <section className="relative overflow-hidden px-6 py-16 sm:py-20">
         <div aria-hidden className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-brand-green/5 blur-3xl" />
