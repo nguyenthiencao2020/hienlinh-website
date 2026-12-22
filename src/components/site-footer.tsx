@@ -15,7 +15,8 @@ import {
 
 export function SiteFooter() {
   return (
-    <footer className="relative text-zinc-300">
+    <footer className="bg-brand-mist text-zinc-300">
+      <div className="relative overflow-hidden rounded-t-[2rem] lg:rounded-t-[3.5rem]">
       <LeafyBackground />
 
       <div className="relative px-6 py-16 text-center text-white">
@@ -103,6 +104,7 @@ export function SiteFooter() {
       </div>
       <div className="relative border-t border-white/10 py-4 text-center text-xs text-zinc-400">
         © {new Date().getFullYear()} {SITE.fullName}. Mọi quyền được bảo lưu.
+      </div>
       </div>
     </footer>
   );

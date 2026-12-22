@@ -3,9 +3,13 @@ import Image from "@/components/fade-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { PhotoGallery } from "@/components/photo-gallery";
+import { PhotoMorph } from "@/components/photo-morph";
+import { SplitHero } from "@/components/split-hero";
 import { Reveal } from "@/components/reveal";
 import { HeartIcon, LeafIcon, MapPinIcon } from "@/components/icons";
 import { HIDDEN_FACILITIES_FILTER, FACILITY_PLACEHOLDER_INTROS } from "@/lib/facilities";
+import { facilityGallery } from "@/lib/facility-gallery";
 import { createPublicClient } from "@/lib/supabase/public";
 import { FacilityCard, facilityCover } from "@/components/facility-card";
 import { parseLocations } from "@/lib/maps";
@@ -78,67 +82,56 @@ export default async function FacilityPage({
     .filter(Boolean);
   const [lead, ...rest] = paragraphs;
   const ProgramIcon = (program && PROGRAM_ICONS[program.slug]) || LeafIcon;
+  const photos = facilityGallery(facility.slug);
   const locations = parseLocations(facility.address);
 
   return (
     <div>
-      <section className="relative flex min-h-[460px] items-end overflow-hidden sm:min-h-[540px]">
-        <Image
-          src={facilityCover(facility)}
-          alt={facility.name}
-          fill
-          priority
-          className="animate-kenburns object-cover"
-          sizes="100vw"
+      <SplitHero size="md" imageSrc={facilityCover(facility)} imageAlt={facility.name} morphName={`co-so-${facility.slug}`}>
+        <Breadcrumbs
+          className="reveal is-visible text-sm"
+          items={[
+            { label: "Lĩnh Vực Hoạt Động", href: "/hoat-dong" },
+            ...(program ? [{ label: program.name, href: `/hoat-dong/${program.slug}` }] : []),
+            { label: facility.name },
+          ]}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/10" />
-        <div className="relative mx-auto w-full max-w-6xl px-6 pb-12 pt-28 text-white">
-          <Breadcrumbs
-            className="reveal is-visible text-sm text-white/75"
-            items={[
-              { label: "Lĩnh Vực Hoạt Động", href: "/hoat-dong" },
-              ...(program ? [{ label: program.name, href: `/hoat-dong/${program.slug}` }] : []),
-              { label: facility.name },
-            ]}
-          />
-          {program && (
-            <Link
-              href={`/hoat-dong/${program.slug}`}
-              className="reveal is-visible mt-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-1.5 text-sm font-medium backdrop-blur-md transition-colors hover:bg-white/25"
-              style={{ animationDelay: "80ms" }}
-            >
-              <ProgramIcon className="h-4 w-4" />
-              {program.name}
-            </Link>
-          )}
-          <h1
-            className="reveal is-visible mt-4 max-w-3xl text-3xl font-bold leading-tight sm:text-5xl"
-            style={{ animationDelay: "160ms" }}
+        {program && (
+          <Link
+            href={`/hoat-dong/${program.slug}`}
+            className="reveal is-visible mt-5 inline-flex items-center gap-2 rounded-full bg-brand-green/10 px-4 py-2 text-sm font-semibold text-brand-green transition-colors hover:bg-brand-green/20"
+            style={{ animationDelay: "80ms" }}
           >
-            {facility.name}
-          </h1>
-          {locations.length > 0 && (
-            <ul
-              className="reveal is-visible mt-4 space-y-1.5 text-white/85"
-              style={{ animationDelay: "240ms" }}
-            >
-              {locations.map((loc, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <MapPinIcon className="mt-0.5 h-5 w-5 shrink-0" />
-                  <span>
-                    {loc.label && <strong className="font-semibold text-white">{loc.label}: </strong>}
-                    {loc.address}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </section>
+            <ProgramIcon className="h-4 w-4" />
+            {program.name}
+          </Link>
+        )}
+        <h1
+          className="reveal is-visible mt-4 text-balance text-4xl font-bold leading-tight tracking-tight text-brand-green-dark xl:text-5xl"
+          style={{ animationDelay: "160ms" }}
+        >
+          {facility.name}
+        </h1>
+        {locations.length > 0 && (
+          <ul
+            className="reveal is-visible mt-4 space-y-1.5 text-zinc-600"
+            style={{ animationDelay: "240ms" }}
+          >
+            {locations.map((loc, i) => (
+              <li key={i} className="flex items-start gap-2">
+                <MapPinIcon className="mt-1 h-5 w-5 shrink-0 text-brand-orange" />
+                <span>
+                  {loc.label && <strong className="font-semibold text-brand-green">{loc.label}: </strong>}
+                  {loc.address}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </SplitHero>
 
       <section className="relative overflow-hidden px-6 py-16 sm:py-20">
         <div aria-hidden className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-brand-green/5 blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-brand-orange/10 blur-3xl" />
         <div className="relative mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_360px] lg:gap-14">
           <div>
             <Reveal>
@@ -168,10 +161,17 @@ export default async function FacilityPage({
                 )}
               </>
             ) : (
-              <Reveal className="mt-8 block rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 px-6 py-10 text-center">
+              <Reveal className="mt-8 block rounded-2xl border border-dashed border-zinc-300 bg-white/70 px-6 py-10 text-center">
                 <LeafIcon className="mx-auto h-8 w-8 text-brand-green/60" />
                 <p className="mt-3 text-zinc-600">Nội dung giới thiệu chi tiết sẽ được cập nhật sau.</p>
               </Reveal>
+            )}
+
+            {photos.length > 0 && (
+              <div className="mt-12">
+                <h2 className="mb-5 text-2xl font-bold text-brand-green">Hình ảnh</h2>
+                <PhotoGallery photos={photos} />
+              </div>
             )}
 
             {program && (
@@ -180,6 +180,7 @@ export default async function FacilityPage({
                   href={`/hoat-dong/${program.slug}`}
                   className="group mt-10 flex overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-green/15"
                 >
+                  <PhotoMorph name={`linh-vuc-${program.slug}`}>
                   <div className="relative w-1/3 shrink-0 overflow-hidden sm:w-2/5">
                     <Image
                       src={program.cover_image_url || PROGRAM_FALLBACK_IMAGES[program.slug] || "/images/hero-page.webp"}
@@ -189,6 +190,7 @@ export default async function FacilityPage({
                       sizes="(min-width: 640px) 280px, 33vw"
                     />
                   </div>
+                  </PhotoMorph>
                   <div className="flex flex-1 flex-col justify-center gap-2 p-5 sm:p-6">
                     <p className="text-xs font-semibold uppercase tracking-wide text-brand-brown">Thuộc lĩnh vực</p>
                     <div className="flex items-center gap-3">
@@ -277,7 +279,7 @@ export default async function FacilityPage({
       </section>
 
       {related.length > 0 && (
-        <section className="bg-brand-cream px-6 py-16">
+        <section className="section-mist px-6 py-16">
           <div className="mx-auto max-w-6xl">
             <Reveal className="flex items-end justify-between gap-4">
               <div>

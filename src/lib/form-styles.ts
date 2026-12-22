@@ -4,5 +4,3 @@ export const INPUT_CLASS =
 
 export const SUBMIT_CLASS =
   "inline-flex items-center gap-2 rounded-full bg-brand-orange px-7 py-3 text-sm font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-brand-orange-dark hover:shadow-lg hover:shadow-brand-orange/30 disabled:opacity-60 disabled:hover:scale-100";
-
-export const SUCCESS_CLASS = "rounded-xl border border-brand-green/20 bg-brand-green/5 p-6 text-brand-green";

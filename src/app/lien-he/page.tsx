@@ -49,12 +49,12 @@ export default async function ContactPage() {
 
   return (
     <div>
-      <PageHero title="Liên Hệ" crumbs={[{ label: "Liên Hệ" }]} />
+      <PageHero title="Liên Hệ" crumbs={[{ label: "Liên Hệ" }]} imageSrc="/images/about-story.webp" />
 
       {/* Kênh liên hệ: một dải thống nhất, 3 cột */}
       <section className="relative z-10 -mt-10 px-6">
         <Reveal className="mx-auto block max-w-6xl">
-          <div className="grid overflow-hidden rounded-2xl bg-white shadow-xl shadow-zinc-900/10 ring-1 ring-zinc-200/70 md:grid-cols-3 md:divide-x md:divide-zinc-100 max-md:divide-y max-md:divide-zinc-100">
+          <div className="grid overflow-hidden rounded-2xl bg-white shadow-xl shadow-zinc-900/10 ring-1 ring-zinc-200/70 lg:grid-cols-3 lg:divide-x lg:divide-zinc-100 max-lg:divide-y max-lg:divide-zinc-100">
             {CHANNELS.map(({ Icon, label, value, href, action, external }) => (
               <a
                 key={label}
@@ -82,7 +82,6 @@ export default async function ContactPage() {
       {/* Form + bản đồ */}
       <section className="relative overflow-hidden px-6 py-16 sm:py-20">
         <div aria-hidden className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-brand-green/5 blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute -right-24 bottom-10 h-72 w-72 rounded-full bg-brand-orange/10 blur-3xl" />
         <div className="relative mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1.1fr_1fr]">
           <Reveal className="rounded-2xl bg-white p-6 shadow-lg shadow-zinc-900/5 ring-1 ring-zinc-200 sm:p-8">
             <div className="flex items-center gap-3">
@@ -123,7 +122,7 @@ export default async function ContactPage() {
 
       {/* Hệ thống cơ sở */}
       {!!facilities?.length && (
-        <section className="bg-brand-cream px-6 py-16">
+        <section className="section-mist px-6 py-16">
           <div className="mx-auto max-w-6xl">
             <Reveal className="flex items-end justify-between gap-4">
               <div>

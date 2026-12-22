@@ -1,15 +1,19 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, type FormEvent } from "react";
 import { submitContactMessage } from "./actions";
-import { INPUT_CLASS, SUBMIT_CLASS, SUCCESS_CLASS } from "@/lib/form-styles";
+import { LetterSent } from "@/components/letter-sent";
+import { INPUT_CLASS, SUBMIT_CLASS } from "@/lib/form-styles";
 
 export function ContactForm() {
   const [isPending, startTransition] = useTransition();
   const [result, setResult] = useState<"idle" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
-  function handleSubmit(formData: FormData) {
+  // Dùng onSubmit thay cho action để biểu mẫu không bị xóa trắng khi gửi lỗi.
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
     startTransition(async () => {
       const res = await submitContactMessage(formData);
       if (res.ok) {
@@ -23,14 +27,12 @@ export function ContactForm() {
 
   if (result === "success") {
     return (
-      <div className={SUCCESS_CLASS}>
-        Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi sớm nhất có thể.
-      </div>
+      <LetterSent>Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi sớm nhất có thể.</LetterSent>
     );
   }
 
   return (
-    <form action={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <input
           name="full_name"

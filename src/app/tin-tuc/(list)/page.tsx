@@ -1,7 +1,7 @@
+import { ViewTransition, type ReactNode } from "react";
 import { NewsCard, NewsFeatureCard, NewsRowCard } from "@/components/news-card";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
-import { Reveal } from "@/components/reveal";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { NewsPost } from "@/lib/types";
 
@@ -16,6 +16,16 @@ const TABS = [
   { value: "noi-bat", label: "Hoạt Động Nổi Bật" },
   { value: "thanh-cong", label: "Câu Chuyện Thành Công" },
 ];
+
+// Mỗi thẻ có tên riêng theo bài viết: khi đổi mục hoặc sang trang, bài còn lại
+// trượt về vị trí mới, bài mới hiện dần.
+function Slot({ slug, children }: { slug: string; children: ReactNode }) {
+  return (
+    <ViewTransition name={`the-tin-${slug}`} share="card-move" update="card-move" enter="card-in" exit="card-out" default="none">
+      <div className="h-full">{children}</div>
+    </ViewTransition>
+  );
+}
 
 export default async function NewsListPage({
   searchParams,
@@ -62,7 +72,7 @@ export default async function NewsListPage({
 
   return (
     <div>
-      <PageHero title="Tin Tức & Sự Kiện" crumbs={[{ label: "Tin Tức" }]} />
+      <PageHero title="Tin Tức & Sự Kiện" crumbs={[{ label: "Tin Tức" }]} imageSrc="/images/hero-tin-tuc.webp" />
 
       <section className="px-6 py-16">
         <div className="mx-auto max-w-7xl">
@@ -70,6 +80,8 @@ export default async function NewsListPage({
             {TABS.map((tab) => (
               <Link
                 key={tab.value}
+                scroll={false}
+                aria-current={activeTab === tab.value ? "page" : undefined}
                 href={tab.value ? `/tin-tuc?loai=${tab.value}` : "/tin-tuc"}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-300 ${
                   activeTab === tab.value
@@ -84,14 +96,14 @@ export default async function NewsListPage({
 
           {feature && (
             <div className="mt-8 grid gap-6 lg:grid-cols-2">
-              <Reveal>
+              <Slot slug={feature.slug}>
                 <NewsFeatureCard post={feature} />
-              </Reveal>
+              </Slot>
               <div className="grid gap-6">
-                {side.map((post, i) => (
-                  <Reveal key={post.id} delay={(i + 1) * 80}>
+                {side.map((post) => (
+                  <Slot key={post.id} slug={post.slug}>
                     <NewsRowCard post={post} />
-                  </Reveal>
+                  </Slot>
                 ))}
               </div>
             </div>
@@ -99,15 +111,15 @@ export default async function NewsListPage({
 
           {rest.length > 0 && (
             <div className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-3 ${feature ? "mt-6" : "mt-8"}`}>
-              {rest.map((post, i) => (
-                <Reveal key={post.id} delay={(i % 3) * 70}>
+              {rest.map((post) => (
+                <Slot key={post.id} slug={post.slug}>
                   <NewsCard post={post} />
-                </Reveal>
+                </Slot>
               ))}
             </div>
           )}
           {!posts.length && (
-            <div className="mt-8 rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 px-6 py-12 text-center text-zinc-500">
+            <div className="mt-8 rounded-2xl border border-dashed border-zinc-300 bg-white/70 px-6 py-12 text-center text-zinc-500">
               {activeTab ? "Chưa có bài viết nào trong mục này." : "Chưa có bài viết nào được đăng."}
               {activeTab && (
                 <Link href="/tin-tuc" className="mt-2 block text-sm font-semibold text-brand-green hover:underline">

@@ -59,7 +59,7 @@ export default async function ProgramPage({
 
   return (
     <div>
-      <PageHero title={program.name} crumbs={[{ label: "Lĩnh Vực Hoạt Động", href: "/hoat-dong" }, { label: program.name }]} imageSrc={image} />
+      <PageHero title={program.name} crumbs={[{ label: "Lĩnh Vực Hoạt Động", href: "/hoat-dong" }, { label: program.name }]} imageSrc={image} morphName={`linh-vuc-${program.slug}`} />
 
       <Reveal className="mx-auto block max-w-3xl px-6 py-16">
         <article>
@@ -96,7 +96,7 @@ export default async function ProgramPage({
       )}
 
       {otherPrograms.length > 0 && (
-        <section className="bg-brand-cream px-6 py-14">
+        <section className="section-mist px-6 py-14">
           <div className="mx-auto max-w-6xl">
             <Reveal>
               <p className="text-sm font-semibold uppercase tracking-wide text-brand-brown">Hệ sinh thái Hiển Linh</p>

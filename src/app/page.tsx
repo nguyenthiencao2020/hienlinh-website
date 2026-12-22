@@ -1,6 +1,8 @@
 import Image from "@/components/fade-image";
 import Link from "next/link";
 import { createPublicClient } from "@/lib/supabase/public";
+import { SplitHero } from "@/components/split-hero";
+import { SITE } from "@/lib/site-config";
 import { ProgramCards } from "@/components/program-cards";
 import { Reveal } from "@/components/reveal";
 import { NewsCard } from "@/components/news-card";
@@ -29,50 +31,40 @@ export default async function Home() {
   return (
     <div>
       {/* Section 1: Hero */}
-      <section className="relative flex min-h-[520px] items-center overflow-hidden">
-        <Image
-          src="/images/hero-home.webp"
-          alt="Tình nguyện viên Hiển Linh đồng hành cùng trẻ em"
-          fill
-          priority
-          className="animate-kenburns object-cover"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/10" />
-        <div className="relative mx-auto max-w-7xl px-6 py-24">
-          <div className="max-w-xl text-white">
-            <h1 className="reveal is-visible text-4xl font-bold leading-tight sm:text-5xl">
-              Nơi Ánh Sáng Chạm Trái Tim
-            </h1>
-            <p
-              className="reveal is-visible mt-6 text-lg text-white/90"
-              style={{ animationDelay: "150ms" }}
-            >
-              Hiển Linh &quot;chạm&quot; những mảnh đời bất hạnh, yếu thế — nơi môi
-              trường Giáo dục, Y tế, các hoạt động thiện nguyện. Từ đó một hành
-              trình mới mở ra bằng sự nâng đỡ, lắng nghe, đồng hành và giúp họ
-              vươn lên trong cuộc sống.
-            </p>
-            <div
-              className="reveal is-visible mt-8 flex flex-wrap gap-4"
-              style={{ animationDelay: "300ms" }}
-            >
-              <Link
-                href="/hoat-dong"
-                className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-brand-green transition-all duration-300 hover:scale-105 hover:bg-zinc-100 hover:shadow-lg"
-              >
-                Khám phá thêm
-              </Link>
-              <Link
-                href="/tham-gia"
-                className="rounded-full bg-brand-orange px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-brand-orange-dark hover:shadow-lg hover:shadow-brand-orange/30"
-              >
-                Trở thành tình nguyện viên
-              </Link>
-            </div>
-          </div>
+      <SplitHero
+        size="lg"
+        imageSrc="/images/hero-home.webp"
+        imageAlt="Tình nguyện viên Hiển Linh trò chuyện, lắng nghe cùng các bạn trẻ"
+        imagePosition="70% center"
+        lightTouch
+      >
+        <span className="reveal is-visible rounded-full bg-brand-green/10 px-4 py-2 text-sm font-semibold text-brand-green">
+          {SITE.fullName}
+        </span>
+        <h1 className="reveal is-visible mt-5 text-4xl font-bold leading-[1.15] tracking-tight text-brand-green-dark sm:text-5xl xl:text-[4rem]">
+          Nơi Ánh Sáng <br />
+          <span className="text-brand-orange">Chạm</span> Trái Tim
+        </h1>
+        <p className="reveal is-visible mt-5 max-w-lg text-lg leading-relaxed text-zinc-600" style={{ animationDelay: "150ms" }}>
+          Hiển Linh &quot;chạm&quot; những mảnh đời bất hạnh, yếu thế. Từ đó một hành trình mới mở ra bằng sự nâng đỡ,
+          lắng nghe và đồng hành.
+        </p>
+        <div className="reveal is-visible mt-8 flex flex-wrap gap-3" style={{ animationDelay: "300ms" }}>
+          <Link
+            href="/hoat-dong"
+            className="group inline-flex items-center gap-2 rounded-full bg-brand-green px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-brand-green-dark hover:shadow-lg hover:shadow-brand-green/30"
+          >
+            Khám phá thêm
+            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </Link>
+          <Link
+            href="/tham-gia"
+            className="rounded-full border border-brand-green/30 px-6 py-3.5 text-sm font-semibold text-brand-green transition-all duration-300 hover:border-brand-green hover:bg-white"
+          >
+            Trở thành tình nguyện viên
+          </Link>
         </div>
-      </section>
+      </SplitHero>
 
       {/* Section 2: Chúng tôi là ai */}
       <section className="px-6 py-20">
@@ -113,7 +105,7 @@ export default async function Home() {
       </section>
 
       {/* Section 3: Hệ sinh thái */}
-      <section className="bg-brand-cream px-6 py-20">
+      <section className="section-mist px-6 py-20">
         <div className="mx-auto max-w-7xl">
           <Reveal className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <div className="shrink-0">
@@ -135,31 +127,34 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Section 4: Câu chuyện */}
-      <section className="relative overflow-hidden px-6 py-24">
-        <Image
-          src="/images/hero-page.webp"
-          alt="Hoạt động thiện nguyện Hiển Linh"
-          fill
-          className="object-cover"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-brand-green-dark/80" />
-        <Reveal className="relative mx-auto max-w-3xl text-center text-white">
-          <h2 className="text-3xl font-bold">
+      {/* Section 4: Câu chuyện — khung ảnh nở rộng dần khi cuộn tới */}
+      <section className="relative md:flex md:min-h-[44rem] md:items-end md:justify-center md:pb-10">
+        <div className="photo-grow relative h-80 overflow-hidden md:absolute md:inset-0 md:h-auto">
+          <Image
+            src="/images/hero-page.webp"
+            alt="Các em nhỏ nhận thiệp cùng người lớn tuổi trong hoạt động thiện nguyện của Hiển Linh"
+            fill
+            className="object-cover md:object-[center_85%]"
+            sizes="100vw"
+          />
+        </div>
+        <Reveal className="relative mx-8 -mt-12 max-w-3xl rounded-3xl bg-white p-6 text-center shadow-xl shadow-black/15 md:mx-10 md:mt-0">
+          <h2 className="text-balance text-2xl font-bold text-brand-green sm:text-3xl">
             Lắng Nghe, Thấu Cảm, Lan Tỏa Yêu Thương
           </h2>
-          <p className="mt-4 text-white/90">
+          <p className="mt-3 text-sm text-zinc-600">
             Mỗi hành trình yêu thương đều bắt đầu từ một trái tim biết lắng
             nghe, cảm thông và sẵn sàng đón nhận những thách đố của thời đại để
             cùng lan tỏa tình yêu thương và hy vọng.
           </p>
-          <Link
-            href="/about"
-            className="mt-6 inline-block rounded-full border border-white px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-white hover:text-brand-green"
-          >
-            Về chúng tôi
-          </Link>
+          <div className="mt-5 flex flex-wrap justify-center gap-3 text-sm font-semibold">
+            <Link href="/thiep" className="rounded-full bg-brand-orange px-6 py-3 text-white transition-colors duration-300 hover:bg-brand-orange-dark">
+              Gửi thiệp yêu thương
+            </Link>
+            <Link href="/about" className="rounded-full border border-brand-green/30 px-6 py-3 text-brand-green transition-colors duration-300 hover:border-brand-green">
+              Về chúng tôi
+            </Link>
+          </div>
         </Reveal>
       </section>
 

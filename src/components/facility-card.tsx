@@ -1,6 +1,7 @@
 import Image from "@/components/fade-image";
 import Link from "next/link";
 import { MapPinIcon } from "@/components/icons";
+import { PhotoMorph } from "@/components/photo-morph";
 import { FACILITY_FALLBACK_IMAGES } from "@/lib/facility-images";
 import { shortAddress } from "@/lib/maps";
 import type { Facility } from "@/lib/types";
@@ -18,6 +19,8 @@ export function FacilityCard({ facility, programName }: { facility: Facility; pr
       href={`/co-so/${facility.slug}`}
       className="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-200 shadow-sm ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-green/20"
     >
+      <PhotoMorph name={`co-so-${facility.slug}`}>
+        <div className="absolute inset-0 overflow-hidden rounded-2xl">
       <Image
         src={facilityCover(facility)}
         alt={facility.name}
@@ -25,6 +28,8 @@ export function FacilityCard({ facility, programName }: { facility: Facility; pr
         className="object-cover transition-transform duration-700 group-hover:scale-110"
         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
       />
+        </div>
+      </PhotoMorph>
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent transition-opacity duration-300" />
       {programName && (
         <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-brand-green shadow-sm backdrop-blur">
