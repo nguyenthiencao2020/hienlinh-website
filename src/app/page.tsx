@@ -43,7 +43,7 @@ export default async function Home() {
         </span>
         <h1 className="reveal is-visible mt-5 text-4xl font-bold leading-[1.15] tracking-tight text-brand-green-dark sm:text-5xl xl:text-[4rem]">
           Nơi Ánh Sáng <br />
-          <span className="text-brand-orange">Chạm</span> Trái Tim
+          <span className="text-brand-brown">Chạm</span> Trái Tim
         </h1>
         <p className="reveal is-visible mt-5 max-w-lg text-lg leading-relaxed text-zinc-600" style={{ animationDelay: "150ms" }}>
           Hiển Linh &quot;chạm&quot; những mảnh đời bất hạnh, yếu thế. Từ đó một hành trình mới mở ra bằng sự nâng đỡ,
