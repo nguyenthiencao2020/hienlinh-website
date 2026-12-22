@@ -211,7 +211,7 @@ export function SiteMapDiagram() {
                   {a.label}
                 </Link>
                 <span className="block">
-                  <span className="font-semibold text-brand-orange-dark">{a.dir}:</span> {a.places}
+                  <span className="font-semibold text-brand-brown">{a.dir}:</span> {a.places}
                 </span>
               </li>
             ))}

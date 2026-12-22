@@ -70,7 +70,7 @@ export default async function JoinPage() {
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs font-medium uppercase tracking-wide text-zinc-400">{label}</span>
                   <span className="mt-0.5 block text-sm font-semibold text-zinc-800">{value}</span>
-                  <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brand-orange">
+                  <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brand-brown">
                     {action}
                     <span className="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
                   </span>

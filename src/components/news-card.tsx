@@ -48,7 +48,7 @@ export function NewsCard({ post }: { post: NewsPost }) {
         <Meta post={post} />
         <h3 className="mt-2 line-clamp-2 text-lg font-semibold leading-snug text-brand-green">{post.title}</h3>
         {post.excerpt && <p className="mt-2 line-clamp-3 text-sm text-zinc-600">{post.excerpt}</p>}
-        <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-brand-orange">
+        <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-brand-brown">
           Đọc tiếp
           <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
         </span>
@@ -79,7 +79,7 @@ export function NewsRowCard({ post }: { post: NewsPost }) {
         <Meta post={post} />
         <h3 className="mt-2 line-clamp-3 text-lg font-semibold leading-snug text-brand-green">{post.title}</h3>
         {post.excerpt && <p className="mt-2 line-clamp-3 text-sm text-zinc-600">{post.excerpt}</p>}
-        <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-brand-orange">
+        <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-brand-brown">
           Đọc tiếp
           <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
         </span>

@@ -43,7 +43,7 @@ export function ProgramLinks({ programs }: { programs: Program[] }) {
                     <span className="block min-h-0 overflow-hidden">
                       <span className="block lg:w-72 xl:w-96">
                         {p.summary && <span className="mt-1 line-clamp-2 text-sm text-zinc-600">{p.summary}</span>}
-                        <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-orange-dark">
+                        <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-brown">
                           Khám phá <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                         </span>
                       </span>
