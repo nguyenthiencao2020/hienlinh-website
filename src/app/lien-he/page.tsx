@@ -129,7 +129,7 @@ export default async function ContactPage() {
                 <p className="text-sm font-semibold uppercase tracking-wide text-brand-brown">Hệ thống cơ sở</p>
                 <h2 className="mt-2 text-2xl font-bold text-brand-green">Các cơ sở của Hiển Linh</h2>
               </div>
-              <Link href="/hoat-dong" className="hidden shrink-0 text-sm font-medium text-brand-green hover:underline sm:block">
+              <Link href="/hoat-dong#co-so" className="hidden shrink-0 text-sm font-medium text-brand-green hover:underline sm:block">
                 Xem tất cả →
               </Link>
             </Reveal>

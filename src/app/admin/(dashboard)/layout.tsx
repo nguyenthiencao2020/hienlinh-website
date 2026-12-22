@@ -7,6 +7,7 @@ const NAV = [
   { href: "/admin/tin-tuc", label: "Tin tức" },
   { href: "/admin/co-so", label: "Cơ sở" },
   { href: "/admin/tin-nhan", label: "Tin nhắn / Đăng ký" },
+  { href: "/huong-dan", label: "Hướng dẫn" },
 ];
 
 export default async function AdminDashboardLayout({

@@ -1,6 +1,7 @@
 import { ViewTransition, type ReactNode } from "react";
 import { NewsCard, NewsFeatureCard, NewsRowCard } from "@/components/news-card";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { PageHero } from "@/components/page-hero";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { NewsPost } from "@/lib/types";
@@ -69,6 +70,9 @@ export default async function NewsListPage({
     const qs = q.toString();
     return qs ? `/tin-tuc?${qs}` : "/tin-tuc";
   };
+
+  // Số trang vượt quá số bài (đường dẫn cũ, bài đã xoá): về trang đầu của mục.
+  if (page > 1 && !posts.length) redirect(pageHref(1));
 
   return (
     <div>

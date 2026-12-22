@@ -58,7 +58,7 @@ export default async function Home() {
             <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
           </Link>
           <Link
-            href="/tham-gia"
+            href="/tham-gia#tinh-nguyen"
             className="rounded-full border border-brand-green/30 px-6 py-3.5 text-sm font-semibold text-brand-green transition-all duration-300 hover:border-brand-green hover:bg-white"
           >
             Trở thành tình nguyện viên

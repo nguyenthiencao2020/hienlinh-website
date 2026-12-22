@@ -37,6 +37,7 @@ export const FOOTER_LINKS = [
   { href: "/about", label: "Về Chúng Tôi" },
   { href: "/hoat-dong", label: "Lĩnh Vực Hoạt Động" },
   { href: "/tin-tuc", label: "Tin Tức" },
+  { href: "/tham-gia", label: "Tham Gia" },
   { href: "/lien-he", label: "Liên Hệ" },
   { href: "/thiep", label: "Thiệp Yêu Thương" },
 ];

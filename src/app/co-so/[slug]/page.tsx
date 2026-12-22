@@ -259,7 +259,7 @@ export default async function FacilityPage({
                 </div>
                 <div className="space-y-2.5 border-t border-zinc-100 pt-5">
                   <Link
-                    href={program ? `/tham-gia?linh-vuc=${program.slug}` : "/tham-gia"}
+                    href={program ? `/tham-gia?linh-vuc=${program.slug}#tinh-nguyen` : "/tham-gia#tinh-nguyen"}
                     className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-orange px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-brand-orange-dark hover:shadow-lg hover:shadow-brand-orange/30"
                   >
                     <HeartIcon className="h-4 w-4" />
@@ -288,7 +288,7 @@ export default async function FacilityPage({
                   {allSameProgram && program ? `Cơ sở khác thuộc ${program.name}` : "Các cơ sở khác"}
                 </h2>
               </div>
-              <Link href="/hoat-dong" className="hidden shrink-0 text-sm font-medium text-brand-green hover:underline sm:block">
+              <Link href="/hoat-dong#co-so" className="hidden shrink-0 text-sm font-medium text-brand-green hover:underline sm:block">
                 Xem tất cả →
               </Link>
             </Reveal>

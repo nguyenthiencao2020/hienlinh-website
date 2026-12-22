@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
       headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
     },
   ],
+  // "/co-so" không có trang riêng: đưa về danh sách cơ sở.
+  redirects: async () => [{ source: "/co-so", destination: "/hoat-dong#co-so", permanent: false }],
   images: {
     remotePatterns: supabaseHostname
       ? [{ protocol: "https", hostname: supabaseHostname }]
