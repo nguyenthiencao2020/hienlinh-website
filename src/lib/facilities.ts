@@ -21,3 +21,8 @@ export const FACILITY_PLACEHOLDER_INTROS: Record<string, string> = {
   "noi-tru-thanh-gia":
     "Nhà Nội Trú Thánh Gia là nơi ở an toàn dành cho các em nữ, giúp các em yên tâm theo đuổi việc học.",
 };
+
+// Số điện thoại riêng của cơ sở (chỉ thêm số do cơ sở cung cấp để công khai).
+export const FACILITY_PHONES: Record<string, string> = {
+  "mam-non-anh-sang": "0373 876 820",
+};

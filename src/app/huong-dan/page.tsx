@@ -287,7 +287,7 @@ export default function HuongDanPage() {
               <><span className={b}>Thuộc lĩnh vực</span> — để cơ sở hiện đúng trong trang lĩnh vực đó (Giáo dục, Y tế, Lưu trú, Tâm lý, Thiện nguyện).</>,
               <><span className={b}>Địa chỉ</span>.</>,
               <><span className={b}>Ảnh bìa</span> — bấm &quot;Chọn ảnh&quot;.</>,
-              <><span className={b}>Giới thiệu</span> — có thể viết nhiều đoạn, cách nhau bằng một dòng trống.</>,
+              <><span className={b}>Giới thiệu</span> — có thể viết nhiều đoạn, cách nhau bằng một dòng trống. Đoạn đầu tiên hiện trong khung nổi bật. Muốn có tiêu đề mục, gõ <span className={b}>##</span> và một dấu cách ở đầu dòng.</>,
               <>Bấm <span className={b}>Lưu</span>.</>,
             ]}
           />

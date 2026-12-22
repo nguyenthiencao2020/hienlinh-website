@@ -20,10 +20,13 @@ const CAPTIONS: Record<string, string[]> = {
     "Các bé làm đầu bếp nhí",
   ],
   "mam-non-anh-sang": [
-    "Các bé chơi xếp hình trong lớp",
-    "Các bé chơi cát dưới bóng cây",
-    "Các bé chơi cùng nhau ngoài hiên",
-    "Các bé vui chơi ngoài sân",
+    "Các bé xem múa lân trong sân trường",
+    "Giờ học kỹ năng tự bảo vệ",
+    "Các bé chơi xích đu ngoài sân",
+    "Bữa ăn của các bé tại trường",
+    "Hội trại Xa Mẹ Một Đêm",
+    "Giới thiệu Trường Mầm Non Ánh Sáng",
+    "Cô và các bé trên sân trường",
   ],
   "noi-tru-thanh-gia": [
     "Các em nội trú trước nhà",
