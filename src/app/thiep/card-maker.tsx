@@ -37,11 +37,12 @@ function loadImage(src: string) {
 async function drawCard(canvas: HTMLCanvasElement, photo: (typeof PHOTOS)[number], message: string, name: string, isStale: () => boolean) {
   // Chỉ lấy phông đầu tiên: phông dự phòng trong danh sách có thể không có trên máy.
   const family = getComputedStyle(document.body).fontFamily.split(",")[0];
+  const heading = getComputedStyle(document.documentElement).getPropertyValue("--font-bitter").split(",")[0] || family;
   const sample = message + name + SITE.website + "Nơi Ánh Sáng Chạm Trái Tim";
   const [img, logo] = await Promise.all([
     loadImage(photo.src),
     loadImage("/brand/logo.webp"),
-    document.fonts.load(`700 60px ${family}`, sample),
+    document.fonts.load(`700 60px ${heading}`, sample),
     document.fonts.load(`500 34px ${family}`, sample),
   ]);
   const ctx = canvas.getContext("2d");
@@ -62,7 +63,7 @@ async function drawCard(canvas: HTMLCanvasElement, photo: (typeof PHOTOS)[number
 
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = "#00331f";
-  ctx.font = `700 60px ${family}`;
+  ctx.font = `700 60px ${heading}`;
   let line = "";
   let y = 910;
   for (const word of message.split(" ")) {

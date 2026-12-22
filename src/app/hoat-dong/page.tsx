@@ -41,7 +41,7 @@ export default async function ProgramsPage() {
                 ].map((s) => (
                   <div key={s.label} className="flex flex-col-reverse px-8">
                     <dt className="text-sm text-zinc-600">{s.label}</dt>
-                    <dd className="text-2xl font-bold text-brand-green">{s.value}</dd>
+                    <dd className="font-heading text-2xl font-bold text-brand-green">{s.value}</dd>
                   </div>
                 ))}
               </dl>

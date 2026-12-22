@@ -46,7 +46,7 @@ export function ProgramRow({ programs }: { programs: Program[] }) {
                     <span className="rounded-full bg-brand-mint/60 px-3 py-1 text-xs font-semibold text-brand-green">{tagline}</span>
                   )}
                 </span>
-                <span className="mt-3 text-balance text-xl font-bold leading-snug text-brand-green-dark">{p.name}</span>
+                <span className="mt-3 font-heading text-balance text-xl font-bold leading-snug text-brand-green-dark">{p.name}</span>
                 {p.summary && <span className="mt-2 text-sm leading-relaxed text-zinc-600">{p.summary}</span>}
                 <span className="mt-auto pt-5">
                   <span className="inline-flex items-center gap-2 rounded-full bg-brand-green px-4 py-2 text-sm font-semibold text-white transition-colors duration-300 group-hover:bg-brand-green-dark">

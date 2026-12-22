@@ -22,10 +22,10 @@
 
 /* Cỡ chữ toàn site: lớn hơn mặc định Tailwind khoảng 1 bậc cho dễ đọc. */
 @theme {
-  --text-xs: 0.875rem;
-  --text-sm: 1rem;
-  --text-base: 1.125rem;
-  --text-lg: 1.25rem;
+  --text-xs: 0.9375rem;
+  --text-sm: 1.0625rem;
+  --text-base: 1.1875rem;
+  --text-lg: 1.3125rem;
   --text-xl: 1.4375rem;
   --text-2xl: 1.75rem;
   --text-3xl: 2.125rem;
@@ -34,6 +34,7 @@
 }
 
 @theme inline {
+  --font-heading: var(--font-bitter), Georgia, "Times New Roman", serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-brand-green: var(--brand-green);
@@ -53,7 +54,16 @@ body {
   color: var(--foreground);
   font-size: var(--text-base);
   line-height: var(--text-base--line-height);
-  font-family: var(--font-be-vietnam-pro), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: var(--font-source-sans), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Mọi tiêu đề dùng Bitter; tên trên thẻ (không phải h1–h3) thêm lớp font-heading. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-bitter), Georgia, "Times New Roman", serif;
+  }
 }
 
 /* Nền các phần chuyển màu liền mạch: vàng nắng (hero) → trắng kem (nền chung) →

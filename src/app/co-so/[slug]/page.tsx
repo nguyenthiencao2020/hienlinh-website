@@ -197,7 +197,7 @@ export default async function FacilityPage({
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-green text-white">
                         <ProgramIcon className="h-5 w-5" />
                       </span>
-                      <p className="text-lg font-semibold text-brand-green">{program.name}</p>
+                      <p className="font-heading text-lg font-semibold text-brand-green">{program.name}</p>
                     </div>
                     {program.summary && <p className="line-clamp-3 text-sm text-zinc-600">{program.summary}</p>}
                     <span className="mt-1 inline-flex w-fit items-center gap-1 text-sm font-semibold text-brand-green">
@@ -214,7 +214,7 @@ export default async function FacilityPage({
             <aside className="overflow-hidden rounded-2xl bg-white shadow-lg shadow-zinc-900/5 ring-1 ring-zinc-200 lg:sticky lg:top-24">
               <div className="bg-gradient-to-br from-brand-green to-brand-green-dark px-6 py-5 text-white">
                 <p className="text-xs uppercase tracking-wide text-white/70">Thông tin cơ sở</p>
-                <p className="mt-1 text-lg font-semibold leading-snug">{facility.name}</p>
+                <p className="mt-1 font-heading text-lg font-semibold leading-snug">{facility.name}</p>
               </div>
               <div className="space-y-5 p-6">
                 {program && (

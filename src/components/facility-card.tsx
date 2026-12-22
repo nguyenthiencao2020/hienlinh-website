@@ -40,7 +40,7 @@ export function FacilityCard({ facility, programName }: { facility: Facility; pr
         →
       </span>
       <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-        <p className="text-lg font-semibold leading-snug">{facility.name}</p>
+        <p className="font-heading text-lg font-semibold leading-snug">{facility.name}</p>
         <p className="mt-1.5 flex items-start gap-1.5 text-sm text-white/80">
           <MapPinIcon className="mt-1 h-4 w-4 shrink-0" />
           <span className="line-clamp-1">{addressLine}</span>
