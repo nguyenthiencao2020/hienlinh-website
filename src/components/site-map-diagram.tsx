@@ -92,7 +92,7 @@ function Dot() {
   );
 }
 
-const boxTitle = "flex items-center gap-2 font-heading font-semibold text-brand-green-dark";
+const boxTitle = "flex items-center gap-2 font-heading font-semibold text-brand-green";
 const line = "bg-brand-green/30";
 const linkText = "text-brand-green underline-offset-4 hover:underline";
 
@@ -125,7 +125,7 @@ export function SiteMapDiagram() {
             <span aria-hidden className={`absolute left-1/2 top-0 hidden h-6 w-0.5 -translate-x-1/2 lg:block ${line}`} />
             <Link
               href={href}
-              className="flex min-h-12 items-center gap-2 rounded-2xl bg-brand-mint px-4 py-2 font-heading text-sm font-semibold leading-snug text-brand-green-dark transition-colors hover:bg-brand-sun lg:min-h-20 lg:flex-col lg:justify-center lg:gap-1 lg:px-2 lg:text-center"
+              className="flex min-h-12 items-center gap-2 rounded-2xl bg-brand-mint px-4 py-2 font-heading text-sm font-semibold leading-snug text-brand-green transition-colors hover:bg-brand-sun lg:min-h-20 lg:flex-col lg:justify-center lg:gap-1 lg:px-2 lg:text-center"
             >
               <Icon className="h-5 w-5 shrink-0 text-brand-green" />
               <span>
@@ -170,7 +170,7 @@ export function SiteMapDiagram() {
         <dl className="mt-3 space-y-4 text-sm">
           {JOURNEYS.map((j) => (
             <div key={j.goal} className="lg:flex lg:items-baseline lg:gap-4">
-              <dt className="w-36 shrink-0 font-semibold text-brand-green-dark">{j.goal}</dt>
+              <dt className="w-36 shrink-0 font-semibold text-brand-green">{j.goal}</dt>
               <dd className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-zinc-700">
                 {j.steps.map((step, i) => (
                   <span key={step} className="flex items-center gap-2">

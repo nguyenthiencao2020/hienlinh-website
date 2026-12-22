@@ -107,7 +107,7 @@ export default async function FacilityPage({
           </Link>
         )}
         <h1
-          className="reveal is-visible mt-4 text-balance text-4xl font-bold leading-tight tracking-tight text-brand-green-dark xl:text-5xl"
+          className="reveal is-visible mt-4 text-balance text-4xl font-bold leading-tight tracking-tight text-brand-green xl:text-5xl"
           style={{ animationDelay: "160ms" }}
         >
           {facility.name}

@@ -13,7 +13,7 @@ export default function NotFound() {
   return (
     <div className="-mt-(--header-h) bg-gradient-to-b from-brand-sun to-transparent px-6 pb-20 pt-[calc(var(--header-h)+4rem)] text-center">
       <p className="font-heading text-7xl font-bold text-brand-orange">404</p>
-      <h1 className="mt-4 text-balance text-3xl font-bold text-brand-green-dark sm:text-4xl">Không tìm thấy trang này</h1>
+      <h1 className="mt-4 text-balance text-3xl font-bold text-brand-green sm:text-4xl">Không tìm thấy trang này</h1>
       <p className="mx-auto mt-4 max-w-lg text-zinc-600">
         Trang có thể đã được đổi tên hoặc gỡ xuống. Bạn về Trang Chủ hoặc chọn một mục bên dưới.
       </p>

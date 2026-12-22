@@ -9,7 +9,7 @@ const GROUPS: { title: string; note: string; colors: Swatch[] }[] = [
     colors: [
       { name: "Xanh lá", hex: "#00663E", use: "Tiêu đề, nút chính, mục menu đang xem" },
       { name: "Nâu", hex: "#5C3013", use: "Chữ menu, nhãn nhỏ, chữ “xem thêm”" },
-      { name: "Xanh đậm", hex: "#00331F", use: "Tiêu đề lớn ở đầu trang" },
+      { name: "Xanh đậm", hex: "#00331F", use: "Nền chân trang, khi rê chuột vào nút xanh" },
     ],
   },
   {
@@ -91,7 +91,7 @@ export function ColorGuide() {
         </div>
       ))}
       <div className="rounded-2xl bg-brand-mint/50 p-5">
-        <h3 className="font-semibold text-brand-green-dark">Quy tắc dùng màu</h3>
+        <h3 className="font-semibold text-brand-green">Quy tắc dùng màu</h3>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-zinc-700 marker:text-brand-green">
           {RULES.map((r) => (
             <li key={r}>{r}</li>

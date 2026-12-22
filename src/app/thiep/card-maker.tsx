@@ -162,7 +162,7 @@ export function CardMaker() {
     <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_26rem] lg:items-start lg:gap-16">
       <div className="space-y-8">
         <fieldset>
-          <legend className="font-semibold text-brand-green-dark">Lời nhắn</legend>
+          <legend className="font-semibold text-brand-green">Lời nhắn</legend>
           <div className="mt-3 space-y-2.5">
             {MESSAGES.map((m) => (
               <label key={m} className={`flex items-center gap-3 px-4 py-3 text-zinc-700 ${choice}`}>
@@ -173,7 +173,7 @@ export function CardMaker() {
           </div>
         </fieldset>
         <fieldset>
-          <legend className="font-semibold text-brand-green-dark">Ảnh</legend>
+          <legend className="font-semibold text-brand-green">Ảnh</legend>
           <div className="mt-3 grid grid-cols-3 gap-3">
             {PHOTOS.map((p) => (
               <label key={p.src} className={`overflow-hidden text-center text-sm text-zinc-700 ${choice}`}>
@@ -186,7 +186,7 @@ export function CardMaker() {
             ))}
           </div>
         </fieldset>
-        <label className="block font-semibold text-brand-green-dark">
+        <label className="block font-semibold text-brand-green">
           Tên của bạn
           <input
             value={name}

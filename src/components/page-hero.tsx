@@ -21,7 +21,7 @@ export function PageHero({
   return (
     <SplitHero imageSrc={imageSrc} imagePosition={imagePosition} morphName={morphName}>
       <Breadcrumbs items={crumbs} className="reveal is-visible text-sm" />
-      <h1 className={`reveal is-visible mt-4 text-balance font-bold leading-tight tracking-tight text-brand-green-dark ${titleSize}`}>
+      <h1 className={`reveal is-visible mt-4 text-balance font-bold leading-tight tracking-tight text-brand-green ${titleSize}`}>
         {title}
       </h1>
       {subtitle && (
