@@ -104,7 +104,7 @@ export default async function Home() {
       </section>
 
       {/* Section 3: Hệ sinh thái */}
-      <section className="bg-brand-cream px-6 py-20">
+      <section className="section-mist px-6 py-20">
         <div className="mx-auto max-w-7xl">
           <Reveal className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <div className="shrink-0">
@@ -127,7 +127,7 @@ export default async function Home() {
       </section>
 
       {/* Section 4: Câu chuyện */}
-      <section className="relative overflow-hidden px-6 py-24">
+      <section className="relative mx-4 overflow-hidden rounded-[2rem] px-6 py-20 sm:mx-6 sm:py-24 lg:rounded-[2.5rem]">
         <Image
           src="/images/hero-page.webp"
           alt="Hoạt động thiện nguyện Hiển Linh"
@@ -135,7 +135,7 @@ export default async function Home() {
           className="object-cover"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-brand-green-dark/80" />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-green-dark/90 to-brand-green/80" />
         <Reveal className="relative mx-auto max-w-3xl text-center text-white">
           <h2 className="text-3xl font-bold">
             Lắng Nghe, Thấu Cảm, Lan Tỏa Yêu Thương

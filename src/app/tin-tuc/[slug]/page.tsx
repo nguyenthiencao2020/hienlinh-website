@@ -98,7 +98,7 @@ export default async function NewsDetailPage({
       </Reveal>
 
       {related.length > 0 && (
-        <section className="bg-brand-cream px-6 py-16">
+        <section className="section-mist px-6 py-16">
           <div className="mx-auto max-w-6xl">
             <Reveal className="flex items-end justify-between gap-4">
               <div>

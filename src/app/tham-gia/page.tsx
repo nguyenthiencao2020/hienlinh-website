@@ -125,8 +125,7 @@ export default async function JoinPage() {
       </section>
 
       {/* Quyên góp */}
-      <section id="quyen-gop" className="relative scroll-mt-24 overflow-hidden bg-brand-cream px-6 py-16 sm:py-20">
-        <div aria-hidden className="pointer-events-none absolute -right-24 bottom-10 h-72 w-72 rounded-full bg-brand-orange/10 blur-3xl" />
+      <section id="quyen-gop" className="relative scroll-mt-24 overflow-hidden section-mist px-6 py-16 sm:py-20">
         <div className="relative mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-start">
           <Reveal>
             <p className="text-sm font-semibold uppercase tracking-wide text-brand-brown">Ủng hộ</p>

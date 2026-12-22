@@ -102,7 +102,7 @@ export default function HuongDanPage() {
           Các số màu cam trong ảnh tương ứng với các bước bên dưới.
         </p>
 
-        <nav className="mt-8 rounded-xl border border-zinc-200 bg-zinc-50 p-5">
+        <nav className="mt-8 rounded-xl border border-zinc-200 bg-white/70 p-5">
           <p className="text-sm font-semibold text-zinc-800">Nội dung</p>
           <ol className="mt-3 grid gap-1.5 text-sm sm:grid-cols-2">
             {TOC.map((t, i) => (

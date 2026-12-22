@@ -21,7 +21,7 @@ export default async function ProgramsPage() {
     <div>
       <PageHero title="Lĩnh Vực Hoạt Động" crumbs={[{ label: "Lĩnh Vực Hoạt Động" }]} imageSrc="/images/hero-hoat-dong.webp" />
 
-      <section className="bg-gradient-to-b from-white to-brand-green/5 px-6 py-16 sm:py-20">
+      <section className="px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl">
           <Reveal>
             <p className="text-sm font-semibold uppercase tracking-wide text-brand-brown">Chúng tôi đang làm gì</p>
@@ -34,7 +34,7 @@ export default async function ProgramsPage() {
         </div>
       </section>
 
-      <section className="bg-brand-cream px-6 py-16">
+      <section className="section-mist px-6 py-16">
         <div className="mx-auto max-w-7xl">
           <Reveal>
             <p className="text-sm font-semibold uppercase tracking-wide text-brand-brown">Hệ thống cơ sở</p>

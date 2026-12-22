@@ -107,7 +107,7 @@ export default async function NewsListPage({
             </div>
           )}
           {!posts.length && (
-            <div className="mt-8 rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 px-6 py-12 text-center text-zinc-500">
+            <div className="mt-8 rounded-2xl border border-dashed border-zinc-300 bg-white/70 px-6 py-12 text-center text-zinc-500">
               {activeTab ? "Chưa có bài viết nào trong mục này." : "Chưa có bài viết nào được đăng."}
               {activeTab && (
                 <Link href="/tin-tuc" className="mt-2 block text-sm font-semibold text-brand-green hover:underline">

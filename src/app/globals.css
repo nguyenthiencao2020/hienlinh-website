@@ -2,7 +2,7 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --background: #ffffff;
+  --background: #fffdf9;
   --foreground: #1c1c1c;
 
   /* Xanh + nâu: đúng mã lấy từ logo chính thức (Ref/logo.png) — dùng cho
@@ -16,6 +16,7 @@
   --brand-orange-dark: #d96f10;
   --brand-orange-light: #f8bb83;
   --brand-cream: #fdf8f0;
+  --brand-mist: #eaf2ec;
 }
 
 /* Cỡ chữ toàn site: lớn hơn mặc định Tailwind khoảng 1 bậc cho dễ đọc. */
@@ -42,6 +43,7 @@
   --color-brand-orange-dark: var(--brand-orange-dark);
   --color-brand-orange-light: var(--brand-orange-light);
   --color-brand-cream: var(--brand-cream);
+  --color-brand-mist: var(--brand-mist);
 }
 
 body {
@@ -50,6 +52,23 @@ body {
   font-size: var(--text-base);
   line-height: var(--text-base--line-height);
   font-family: var(--font-be-vietnam-pro), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Nền các phần chuyển màu liền mạch: trắng ấm (nền chung) → xanh sương → trắng
+   ấm, không có đường cắt ngang. Cuối mỗi trang luôn ngả về xanh sương để nối
+   vào chân trang. Phần thường không cần đặt nền; phần nhấn dùng `section-mist`. */
+.page-fade {
+  background: linear-gradient(to bottom, transparent calc(100% - min(30rem, 50%)), var(--brand-mist)) no-repeat;
+}
+
+@utility section-mist {
+  background: linear-gradient(
+    to bottom,
+    rgb(234 242 236 / 0),
+    var(--brand-mist) min(12rem, 35%),
+    var(--brand-mist) max(100% - 14rem, 65%),
+    rgb(234 242 236 / 0)
+  );
 }
 
 @keyframes kenburns {

@@ -128,7 +128,6 @@ export default async function FacilityPage({
 
       <section className="relative overflow-hidden px-6 py-16 sm:py-20">
         <div aria-hidden className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-brand-green/5 blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-brand-orange/10 blur-3xl" />
         <div className="relative mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_360px] lg:gap-14">
           <div>
             <Reveal>
@@ -158,7 +157,7 @@ export default async function FacilityPage({
                 )}
               </>
             ) : (
-              <Reveal className="mt-8 block rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 px-6 py-10 text-center">
+              <Reveal className="mt-8 block rounded-2xl border border-dashed border-zinc-300 bg-white/70 px-6 py-10 text-center">
                 <LeafIcon className="mx-auto h-8 w-8 text-brand-green/60" />
                 <p className="mt-3 text-zinc-600">Nội dung giới thiệu chi tiết sẽ được cập nhật sau.</p>
               </Reveal>
@@ -267,7 +266,7 @@ export default async function FacilityPage({
       </section>
 
       {related.length > 0 && (
-        <section className="bg-brand-cream px-6 py-16">
+        <section className="section-mist px-6 py-16">
           <div className="mx-auto max-w-6xl">
             <Reveal className="flex items-end justify-between gap-4">
               <div>
