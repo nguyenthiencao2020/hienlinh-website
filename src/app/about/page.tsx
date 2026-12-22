@@ -60,9 +60,9 @@ export default async function AboutPage() {
     supabase.from("team_members").select("*").order("sort_order", { ascending: true }).returns<TeamMember[]>(),
     supabase
       .from("programs")
-      .select("id, slug, name")
+      .select("*")
       .order("sort_order", { ascending: true })
-      .returns<Pick<Program, "id" | "slug" | "name">[]>(),
+      .returns<Program[]>(),
   ]);
 
   return (
