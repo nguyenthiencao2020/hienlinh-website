@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import { ViewTransition } from "react";
-import { Be_Vietnam_Pro } from "next/font/google";
+import { Bitter, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import { BackToTop } from "@/components/back-to-top";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
-const beVietnamPro = Be_Vietnam_Pro({
-  subsets: ["vietnamese", "latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-be-vietnam-pro",
-});
+// Tiêu đề: Bitter (chân vuông, như báo in). Nội dung: Source Sans 3.
+const bitter = Bitter({ subsets: ["vietnamese", "latin"], variable: "--font-bitter" });
+const sourceSans = Source_Sans_3({ subsets: ["vietnamese", "latin"], variable: "--font-source-sans" });
 
 export const metadata: Metadata = {
   title: {
@@ -29,11 +27,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="vi" className={`h-full antialiased ${beVietnamPro.variable}`}>
+    <html lang="vi" className={`h-full antialiased ${bitter.variable} ${sourceSans.variable}`}>
       <body className="min-h-full flex flex-col bg-background text-zinc-900">
-        <noscript>
-          <style>{`.reveal, .fade-img { opacity: 1 !important; }`}</style>
-        </noscript>
         <SiteHeader />
         <main className="page-fade flex-1">
           <ViewTransition>{children}</ViewTransition>

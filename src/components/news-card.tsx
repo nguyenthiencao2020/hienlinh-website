@@ -1,4 +1,4 @@
-import Image from "@/components/fade-image";
+import Image from "next/image";
 import Link from "next/link";
 import { PhotoMorph } from "@/components/photo-morph";
 import type { NewsPost } from "@/lib/types";
@@ -31,7 +31,7 @@ export function NewsCard({ post }: { post: NewsPost }) {
   return (
     <Link
       href={`/tin-tuc/${post.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-green/15"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-lg hover:shadow-brand-green/15"
     >
       <PhotoMorph name={`tin-${post.slug}`}>
       <div className="relative aspect-[16/10] overflow-hidden bg-zinc-100">
@@ -39,7 +39,7 @@ export function NewsCard({ post }: { post: NewsPost }) {
           src={post.cover_image_url || "/images/hero-page.webp"}
           alt={post.title}
           fill
-          className="object-cover transition-transform duration-500 group-hover:scale-110"
+          className="photo-zoom object-cover"
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         />
       </div>
@@ -62,7 +62,7 @@ export function NewsRowCard({ post }: { post: NewsPost }) {
   return (
     <Link
       href={`/tin-tuc/${post.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-green/15 sm:flex-row"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-lg hover:shadow-brand-green/15 sm:flex-row"
     >
       <PhotoMorph name={`tin-${post.slug}`}>
       <div className="relative aspect-[16/10] shrink-0 overflow-hidden bg-zinc-100 sm:aspect-auto sm:min-h-64 sm:w-2/5">
@@ -70,7 +70,7 @@ export function NewsRowCard({ post }: { post: NewsPost }) {
           src={post.cover_image_url || "/images/hero-page.webp"}
           alt={post.title}
           fill
-          className="object-cover transition-transform duration-500 group-hover:scale-110"
+          className="photo-zoom object-cover"
           sizes="(min-width: 1024px) 240px, (min-width: 640px) 40vw, 100vw"
         />
       </div>
@@ -93,7 +93,7 @@ export function NewsFeatureCard({ post }: { post: NewsPost }) {
   return (
     <Link
       href={`/tin-tuc/${post.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-green/15"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-lg hover:shadow-brand-green/15"
     >
       <PhotoMorph name={`tin-${post.slug}`}>
       <div className="relative aspect-[16/10] overflow-hidden bg-zinc-100 lg:aspect-auto lg:min-h-80 lg:flex-1">
@@ -102,7 +102,7 @@ export function NewsFeatureCard({ post }: { post: NewsPost }) {
           alt={post.title}
           fill
           priority
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
+          className="photo-zoom object-cover"
           sizes="(min-width: 1024px) 50vw, 100vw"
         />
         <span className="absolute left-4 top-4 rounded-full bg-brand-orange px-3 py-1 text-xs font-semibold text-white shadow">

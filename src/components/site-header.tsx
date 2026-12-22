@@ -27,7 +27,7 @@ export function SiteHeader() {
   return (
     <header
       style={{ viewTransitionName: "site-header" }}
-      className={`sticky top-0 z-40 border-b bg-white/90 backdrop-blur-md transition-all duration-300 ${
+      className={`sticky top-0 z-40 border-b bg-white/95 transition-all duration-300 ${
         scrolled ? "border-black/5 shadow-md" : "border-transparent"
       }`}
     >

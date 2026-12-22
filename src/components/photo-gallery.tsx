@@ -45,7 +45,7 @@ export function PhotoGallery({ photos }: { photos: Photo[] }) {
                 src={i === 0 ? p.src : p.thumb}
                 alt={p.alt}
                 fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                className="photo-zoom object-cover"
                 sizes="(min-width: 1024px) 480px, 100vw"
               />
             </button>

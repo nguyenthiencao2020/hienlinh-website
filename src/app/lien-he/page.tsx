@@ -81,7 +81,7 @@ export default async function ContactPage() {
 
       {/* Form + bản đồ */}
       <section className="relative overflow-hidden px-6 py-16 sm:py-20">
-        <div aria-hidden className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-brand-green/5 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -left-32 top-20 h-80 w-80 bg-[radial-gradient(closest-side,rgb(0_102_62/0.06),transparent)]" />
         <div className="relative mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1.1fr_1fr]">
           <Reveal className="rounded-2xl bg-white p-6 shadow-lg shadow-zinc-900/5 ring-1 ring-zinc-200 sm:p-8">
             <div className="flex items-center gap-3">

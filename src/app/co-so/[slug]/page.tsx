@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "@/components/fade-image";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -131,7 +131,7 @@ export default async function FacilityPage({
       </SplitHero>
 
       <section className="relative overflow-hidden px-6 py-16 sm:py-20">
-        <div aria-hidden className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-brand-green/5 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -left-32 top-10 h-80 w-80 bg-[radial-gradient(closest-side,rgb(0_102_62/0.06),transparent)]" />
         <div className="relative mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_360px] lg:gap-14">
           <div>
             <Reveal>
@@ -178,7 +178,7 @@ export default async function FacilityPage({
               <Reveal delay={160}>
                 <Link
                   href={`/hoat-dong/${program.slug}`}
-                  className="group mt-10 flex overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-green/15"
+                  className="group mt-10 flex overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200 transition-shadow duration-300 hover:shadow-lg hover:shadow-brand-green/15"
                 >
                   <PhotoMorph name={`linh-vuc-${program.slug}`}>
                   <div className="relative w-1/3 shrink-0 overflow-hidden sm:w-2/5">
@@ -186,7 +186,7 @@ export default async function FacilityPage({
                       src={program.cover_image_url || PROGRAM_FALLBACK_IMAGES[program.slug] || "/images/hero-page.webp"}
                       alt={program.name}
                       fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      className="photo-zoom object-cover"
                       sizes="(min-width: 640px) 280px, 33vw"
                     />
                   </div>
@@ -197,7 +197,7 @@ export default async function FacilityPage({
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-green text-white">
                         <ProgramIcon className="h-5 w-5" />
                       </span>
-                      <p className="text-lg font-semibold text-brand-green">{program.name}</p>
+                      <p className="font-heading text-lg font-semibold text-brand-green">{program.name}</p>
                     </div>
                     {program.summary && <p className="line-clamp-3 text-sm text-zinc-600">{program.summary}</p>}
                     <span className="mt-1 inline-flex w-fit items-center gap-1 text-sm font-semibold text-brand-green">
@@ -214,7 +214,7 @@ export default async function FacilityPage({
             <aside className="overflow-hidden rounded-2xl bg-white shadow-lg shadow-zinc-900/5 ring-1 ring-zinc-200 lg:sticky lg:top-24">
               <div className="bg-gradient-to-br from-brand-green to-brand-green-dark px-6 py-5 text-white">
                 <p className="text-xs uppercase tracking-wide text-white/70">Thông tin cơ sở</p>
-                <p className="mt-1 text-lg font-semibold leading-snug">{facility.name}</p>
+                <p className="mt-1 font-heading text-lg font-semibold leading-snug">{facility.name}</p>
               </div>
               <div className="space-y-5 p-6">
                 {program && (

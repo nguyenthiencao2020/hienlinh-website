@@ -15,6 +15,7 @@ import { Color, TextStyle } from "@tiptap/extension-text-style";
 import Highlight from "@tiptap/extension-highlight";
 import Youtube from "@tiptap/extension-youtube";
 import { useRef, useState } from "react";
+import { shrinkImage } from "@/lib/shrink-image";
 import { createClient } from "@/lib/supabase/client";
 import { isRichHtml, plainTextToHtml } from "@/lib/rich-text";
 
@@ -173,7 +174,7 @@ function Toolbar({ editor, uploadFolder }: { editor: Editor; uploadFolder: strin
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
-    const url = await upload(file, "image");
+    const url = await upload(await shrinkImage(file), "image");
     if (url) c().setImage({ src: url, alt: "" }).run();
   }
 

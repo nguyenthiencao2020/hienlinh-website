@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Image from "@/components/fade-image";
+import Image from "next/image";
 import { HeroWaves } from "@/components/hero-waves";
 import { PhotoMorph } from "@/components/photo-morph";
 
@@ -46,7 +46,7 @@ export function SplitHero({
           alt={imageAlt}
           fill
           priority
-          className="animate-kenburns object-cover"
+          className="object-cover"
           style={{ objectPosition: imagePosition }}
           sizes="(min-width: 1024px) 55vw, 100vw"
         />

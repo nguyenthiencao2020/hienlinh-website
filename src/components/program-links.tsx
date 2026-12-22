@@ -1,4 +1,4 @@
-import Image from "@/components/fade-image";
+import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { LeafIcon } from "@/components/icons";
@@ -38,7 +38,7 @@ export function ProgramLinks({ programs }: { programs: Program[] }) {
                   <Icon className="h-6 w-6" />
                 </span>
                 <span className="relative block rounded-2xl bg-white p-4 shadow-lg shadow-black/10">
-                  <span className="block text-balance text-lg font-bold leading-snug text-brand-green">{p.name}</span>
+                  <span className="block font-heading text-balance text-lg font-bold leading-snug text-brand-green">{p.name}</span>
                   <span className="program-panel-detail">
                     <span className="block min-h-0 overflow-hidden">
                       <span className="block lg:w-72 xl:w-96">

@@ -1,4 +1,4 @@
-import Image from "@/components/fade-image";
+import Image from "next/image";
 import Link from "next/link";
 import { MapPinIcon } from "@/components/icons";
 import { PhotoMorph } from "@/components/photo-morph";
@@ -17,7 +17,7 @@ export function FacilityCard({ facility, programName }: { facility: Facility; pr
   return (
     <Link
       href={`/co-so/${facility.slug}`}
-      className="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-200 shadow-sm ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-green/20"
+      className="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-200 shadow-sm ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-lg hover:shadow-brand-green/15"
     >
       <PhotoMorph name={`co-so-${facility.slug}`}>
         <div className="absolute inset-0 overflow-hidden rounded-2xl">
@@ -25,14 +25,14 @@ export function FacilityCard({ facility, programName }: { facility: Facility; pr
         src={facilityCover(facility)}
         alt={facility.name}
         fill
-        className="object-cover transition-transform duration-700 group-hover:scale-110"
+        className="photo-zoom object-cover"
         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
       />
         </div>
       </PhotoMorph>
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent transition-opacity duration-300" />
       {programName && (
-        <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-brand-green shadow-sm backdrop-blur">
+        <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-brand-green shadow-sm">
           {programName}
         </span>
       )}
@@ -40,7 +40,7 @@ export function FacilityCard({ facility, programName }: { facility: Facility; pr
         →
       </span>
       <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-        <p className="text-lg font-semibold leading-snug">{facility.name}</p>
+        <p className="font-heading text-lg font-semibold leading-snug">{facility.name}</p>
         <p className="mt-1.5 flex items-start gap-1.5 text-sm text-white/80">
           <MapPinIcon className="mt-1 h-4 w-4 shrink-0" />
           <span className="line-clamp-1">{addressLine}</span>
