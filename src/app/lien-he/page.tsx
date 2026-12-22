@@ -62,12 +62,12 @@ export default async function ContactPage() {
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="group flex items-center gap-4 px-6 py-5 transition-colors duration-300 hover:bg-brand-cream/60"
               >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-green/10 text-brand-green transition-all duration-300 group-hover:bg-brand-green group-hover:text-white">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-green text-white">
                   <Icon className="h-5 w-5" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs font-medium uppercase tracking-wide text-zinc-400">{label}</span>
-                  <span className="mt-0.5 block text-sm font-semibold leading-snug text-zinc-800">{value}</span>
+                  <span className="mt-0.5 block text-sm font-semibold leading-snug text-brand-green">{value}</span>
                   <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brand-brown">
                     {action}
                     <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
