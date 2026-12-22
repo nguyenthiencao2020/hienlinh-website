@@ -58,4 +58,4 @@ Trang Chủ
 /admin — khu vực quản trị (yêu cầu đăng nhập): tin tức, cơ sở, tin nhắn/đăng ký.
 ```
 
-Ảnh/tài liệu tham khảo gốc (thiết kế, hình ảnh cơ sở, nội dung Home/About, bài viết thật trong `Ref/HINH ANH 2`) nằm trong `Ref/` — không dùng trực tiếp trong code; ảnh đã qua xử lý được lưu trong `public/images/` và `public/brand/`, nội dung thật đã được đưa vào migrations `0005`–`0007`.
+Ảnh/tài liệu tham khảo gốc (thiết kế, hình ảnh cơ sở, nội dung Home/About, bài viết thật trong `Ref/HINH ANH 2`) nằm trong `Ref/` — không dùng trực tiếp trong code; ảnh đã qua xử lý được lưu trên Supabase Storage (`media/site/`, hiện ra tại `/images/...`), logo trong `public/brand/`, nội dung thật đã được đưa vào migrations `0005`–`0007`.

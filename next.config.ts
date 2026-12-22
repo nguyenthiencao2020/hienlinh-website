@@ -10,7 +10,7 @@ try {
 }
 
 const nextConfig: NextConfig = {
-  // Ảnh trong /public ít thay đổi: cho trình duyệt giữ lại 1 ngày thay vì hỏi
+  // Ảnh có sẵn của website ít thay đổi: cho trình duyệt giữ lại 1 ngày thay vì hỏi
   // máy chủ mỗi lần chuyển trang. Muốn đổi ảnh ngay thì đặt tên tệp mới.
   headers: async () => [
     {
@@ -20,8 +20,8 @@ const nextConfig: NextConfig = {
   ],
   // "/co-so" không có trang riêng: đưa về danh sách cơ sở.
   redirects: async () => [{ source: "/co-so", destination: "/hoat-dong#co-so", permanent: false }],
-  // Ảnh /images/... không còn trong mã nguồn thì lấy từ Supabase Storage
-  // (media/site/...). Tệp có trong public/images vẫn được ưu tiên.
+  // Ảnh /images/... nằm trên Supabase Storage (media/site/...), không lưu trong
+  // mã nguồn. Đổi ảnh: tải tệp cùng tên lên thư mục đó.
   rewrites: async () =>
     supabaseHostname
       ? [
