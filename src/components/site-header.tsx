@@ -36,7 +36,7 @@ export function SiteHeader() {
             className="h-10 w-auto lg:h-12"
           />
         </Link>
-        <nav className="hidden items-center gap-5 whitespace-nowrap text-sm xl:gap-7 font-medium text-zinc-700 lg:flex">
+        <nav className="hidden items-center gap-5 whitespace-nowrap text-sm xl:gap-7 font-medium text-brand-brown lg:flex">
           {MAIN_NAV.map((item) => {
             const active = isActive(pathname, item.href);
             return (
@@ -99,7 +99,7 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                    active ? "bg-brand-green/10 text-brand-green" : "text-zinc-700 hover:bg-zinc-50"
+                    active ? "bg-brand-green/10 text-brand-green" : "text-brand-brown hover:bg-zinc-50"
                   }`}
                 >
                   {item.label}
