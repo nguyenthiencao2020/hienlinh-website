@@ -31,7 +31,7 @@ export function SplitHero({
 }) {
   const s = SIZES[size];
   return (
-    <section className={`grid bg-gradient-to-b from-brand-cream from-50% to-background lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] ${s.grid}`}>
+    <section className={`grid bg-gradient-to-b from-brand-sun from-55% to-background lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] ${s.grid}`}>
       {/* Lề trái thẳng hàng với logo trên thanh menu (max-w-7xl + px-6). */}
       <div
         className={`flex min-w-0 flex-col items-start justify-center px-6 lg:pl-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] lg:pr-10 ${s.text}`}

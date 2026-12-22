@@ -2,7 +2,7 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --background: #fffdf9;
+  --background: #fffbf1;
   --foreground: #1c1c1c;
 
   /* Xanh + nâu: đúng mã lấy từ logo chính thức (Ref/logo.png) — dùng cho
@@ -16,7 +16,8 @@
   --brand-orange-dark: #d96f10;
   --brand-orange-light: #f8bb83;
   --brand-cream: #fdf8f0;
-  --brand-mist: #eaf2ec;
+  --brand-mint: #d3f0da;
+  --brand-sun: #ffedbf;
 }
 
 /* Cỡ chữ toàn site: lớn hơn mặc định Tailwind khoảng 1 bậc cho dễ đọc. */
@@ -43,7 +44,8 @@
   --color-brand-orange-dark: var(--brand-orange-dark);
   --color-brand-orange-light: var(--brand-orange-light);
   --color-brand-cream: var(--brand-cream);
-  --color-brand-mist: var(--brand-mist);
+  --color-brand-mint: var(--brand-mint);
+  --color-brand-sun: var(--brand-sun);
 }
 
 body {
@@ -54,20 +56,20 @@ body {
   font-family: var(--font-be-vietnam-pro), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
-/* Nền các phần chuyển màu liền mạch: trắng ấm (nền chung) → xanh sương → trắng
-   ấm, không có đường cắt ngang. Cuối mỗi trang luôn ngả về xanh sương để nối
-   vào chân trang. Phần thường không cần đặt nền; phần nhấn dùng `section-mist`. */
+/* Nền các phần chuyển màu liền mạch: vàng nắng (hero) → trắng kem (nền chung) →
+   xanh bạc hà → trắng kem, không có đường cắt ngang. Cuối mỗi trang luôn ngả về
+   vàng nắng để nối vào chân trang. Phần thường không cần đặt nền; phần nhấn dùng `section-mint`. */
 .page-fade {
-  background: linear-gradient(to bottom, transparent calc(100% - min(30rem, 50%)), var(--brand-mist)) no-repeat;
+  background: linear-gradient(to bottom, transparent calc(100% - min(30rem, 50%)), var(--brand-sun)) no-repeat;
 }
 
-@utility section-mist {
+@utility section-mint {
   background: linear-gradient(
     to bottom,
-    rgb(234 242 236 / 0),
-    var(--brand-mist) min(12rem, 35%),
-    var(--brand-mist) max(100% - 14rem, 65%),
-    rgb(234 242 236 / 0)
+    rgb(211 240 218 / 0),
+    var(--brand-mint) min(12rem, 35%),
+    var(--brand-mint) max(100% - 14rem, 65%),
+    rgb(211 240 218 / 0)
   );
 }
 
@@ -237,7 +239,7 @@ body {
   @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
     .light-read {
       --lit: 100%;
-      background-image: linear-gradient(var(--brand-green-dark) var(--lit), #7b827e calc(var(--lit) + 12%));
+      background-image: linear-gradient(var(--brand-green-dark) var(--lit), #737a76 calc(var(--lit) + 12%));
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;

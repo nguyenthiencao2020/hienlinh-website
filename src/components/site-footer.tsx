@@ -15,7 +15,7 @@ import {
 
 export function SiteFooter() {
   return (
-    <footer className="bg-brand-mist text-zinc-300">
+    <footer className="bg-brand-sun text-zinc-300">
       <div className="relative overflow-hidden rounded-t-[2rem] lg:rounded-t-[3.5rem]">
       <LeafyBackground />
 

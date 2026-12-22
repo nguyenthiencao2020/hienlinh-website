@@ -105,7 +105,7 @@ export default async function Home() {
       </section>
 
       {/* Section 3: Hệ sinh thái */}
-      <section className="section-mist px-6 py-20">
+      <section className="section-mint px-6 py-20">
         <div className="mx-auto max-w-7xl">
           <Reveal className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <div className="shrink-0">

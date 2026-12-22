@@ -96,7 +96,7 @@ export default async function ProgramPage({
       )}
 
       {otherPrograms.length > 0 && (
-        <section className="section-mist px-6 py-14">
+        <section className="section-mint px-6 py-14">
           <div className="mx-auto max-w-6xl">
             <Reveal>
               <p className="text-sm font-semibold uppercase tracking-wide text-brand-brown">Hệ sinh thái Hiển Linh</p>

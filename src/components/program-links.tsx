@@ -21,7 +21,7 @@ export function ProgramLinks({ programs }: { programs: Program[] }) {
             <li key={p.id} className="program-panel h-96 w-[78%] shrink-0 snap-start sm:w-[44%] lg:h-full lg:w-auto lg:min-w-0 lg:shrink">
               <Link
                 href={`/hoat-dong/${p.slug}`}
-                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-brand-mist p-3 shadow-md outline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-orange"
+                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-brand-mint p-3 shadow-md outline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-orange"
               >
                 <PhotoMorph name={`linh-vuc-${p.slug}`}>
                   <span className="absolute inset-0">

@@ -34,7 +34,7 @@ export default async function ProgramsPage() {
         </div>
       </section>
 
-      <section className="section-mist px-6 py-16">
+      <section className="section-mint px-6 py-16">
         <div className="mx-auto max-w-7xl">
           <Reveal>
             <p className="text-sm font-semibold uppercase tracking-wide text-brand-brown">Hệ thống cơ sở</p>
