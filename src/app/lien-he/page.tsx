@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { MailIcon, MapPinIcon, PhoneIcon, SendIcon } from "@/components/icons";
+import { HIDDEN_FACILITIES_FILTER } from "@/lib/facilities";
 import { createPublicClient } from "@/lib/supabase/public";
 import { mapsSearchUrl } from "@/lib/maps";
 import { SocialLinks } from "@/components/social-links";
@@ -41,7 +42,7 @@ const CHANNELS = [
 export default async function ContactPage() {
   const supabase = createPublicClient();
   const [{ data: facilities }, { data: programs }] = await Promise.all([
-    supabase.from("facilities").select("*").order("sort_order", { ascending: true }).returns<Facility[]>(),
+    supabase.from("facilities").select("*").not("slug", "in", HIDDEN_FACILITIES_FILTER).order("sort_order", { ascending: true }).returns<Facility[]>(),
     supabase.from("programs").select("*").order("sort_order", { ascending: true }).returns<Program[]>(),
   ]);
   const programOf = (f: Facility) => programs?.find((p) => p.slug === f.program_slug);

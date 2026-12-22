@@ -1,5 +1,6 @@
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
+import { HIDDEN_FACILITIES_FILTER } from "@/lib/facilities";
 import { createPublicClient } from "@/lib/supabase/public";
 import { ProgramCards } from "@/components/program-cards";
 import { FacilityCard } from "@/components/facility-card";
@@ -13,7 +14,7 @@ export default async function ProgramsPage() {
   const supabase = createPublicClient();
   const [{ data: programs }, { data: facilities }] = await Promise.all([
     supabase.from("programs").select("*").order("sort_order", { ascending: true }).returns<Program[]>(),
-    supabase.from("facilities").select("*").order("sort_order", { ascending: true }).returns<Facility[]>(),
+    supabase.from("facilities").select("*").not("slug", "in", HIDDEN_FACILITIES_FILTER).order("sort_order", { ascending: true }).returns<Facility[]>(),
   ]);
 
   return (

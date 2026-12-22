@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
+import { HIDDEN_FACILITIES_FILTER } from "@/lib/facilities";
 import { createPublicClient } from "@/lib/supabase/public";
 import { PROGRAM_FALLBACK_IMAGES } from "@/lib/program-images";
 import { ProgramLinks } from "@/components/program-links";
@@ -44,6 +45,7 @@ export default async function ProgramPage({
       .from("facilities")
       .select("*")
       .eq("program_slug", slug)
+      .not("slug", "in", HIDDEN_FACILITIES_FILTER)
       .order("sort_order", { ascending: true })
       .returns<Facility[]>(),
   ]);

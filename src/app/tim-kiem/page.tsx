@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
+import { HIDDEN_FACILITIES_FILTER } from "@/lib/facilities";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { Facility, NewsPost, Program } from "@/lib/types";
 
@@ -24,7 +25,7 @@ export default async function SearchPage({
     const like = `%${query}%`;
     const [programsRes, facilitiesRes, newsRes] = await Promise.all([
       supabase.from("programs").select("*").ilike("name", like).returns<Program[]>(),
-      supabase.from("facilities").select("*").ilike("name", like).returns<Facility[]>(),
+      supabase.from("facilities").select("*").not("slug", "in", HIDDEN_FACILITIES_FILTER).ilike("name", like).returns<Facility[]>(),
       supabase
         .from("news")
         .select("*")

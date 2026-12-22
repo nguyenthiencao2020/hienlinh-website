@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Reveal } from "@/components/reveal";
 import { HeartIcon, LeafIcon, MapPinIcon } from "@/components/icons";
+import { HIDDEN_FACILITIES_FILTER, FACILITY_PLACEHOLDER_INTROS } from "@/lib/facilities";
 import { createPublicClient } from "@/lib/supabase/public";
 import { FacilityCard, facilityCover } from "@/components/facility-card";
 import { parseLocations } from "@/lib/maps";
@@ -23,6 +24,7 @@ export async function generateMetadata({
     .from("facilities")
     .select("name, description")
     .eq("slug", slug)
+    .not("slug", "in", HIDDEN_FACILITIES_FILTER)
     .maybeSingle<{ name: string; description: string | null }>();
   if (!data) return {};
   return { title: data.name, description: data.description?.slice(0, 160) || undefined };
@@ -45,6 +47,7 @@ export default async function FacilityPage({
     .from("facilities")
     .select("*")
     .eq("slug", slug)
+    .not("slug", "in", HIDDEN_FACILITIES_FILTER)
     .maybeSingle<Facility>();
 
   if (!facility) notFound();
@@ -57,6 +60,7 @@ export default async function FacilityPage({
       .from("facilities")
       .select("*")
       .neq("id", facility.id)
+      .not("slug", "in", HIDDEN_FACILITIES_FILTER)
       .order("sort_order", { ascending: true })
       .returns<Facility[]>(),
   ]);
@@ -66,7 +70,9 @@ export default async function FacilityPage({
   const related = [...pool.filter(isSameProgram), ...pool.filter((f) => !isSameProgram(f))].slice(0, 3);
   const allSameProgram = related.length > 0 && related.every(isSameProgram);
 
-  const paragraphs = facility.description
+  const hasOfficialIntro = !!facility.description?.trim();
+  const intro = hasOfficialIntro ? facility.description : (FACILITY_PLACEHOLDER_INTROS[facility.slug] ?? "");
+  const paragraphs = intro
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean);
@@ -156,6 +162,9 @@ export default async function FacilityPage({
                       <p key={i}>{p}</p>
                     ))}
                   </Reveal>
+                )}
+                {!hasOfficialIntro && (
+                  <p className="mt-4 text-sm italic text-zinc-500">Nội dung chi tiết đang được cập nhật.</p>
                 )}
               </>
             ) : (
