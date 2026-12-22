@@ -201,7 +201,7 @@ function Toolbar({ editor, uploadFolder }: { editor: Editor; uploadFolder: strin
   }
 
   return (
-    <div className="sticky top-12 z-10 flex flex-wrap items-center gap-0.5 rounded-t-xl border-b border-zinc-200 bg-zinc-50/95 px-2 py-1.5 backdrop-blur">
+    <div className="sticky top-24 z-10 flex flex-wrap items-center gap-0.5 rounded-t-xl border-b border-zinc-200 bg-zinc-50/95 px-2 py-1.5 backdrop-blur">
       <Btn label="Hoàn tác" onClick={() => c().undo().run()} disabled={!s.canUndo}>
         <Ico d={<><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></>} />
       </Btn>

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { MAIN_NAV, SITE } from "@/lib/site-config";
 import { HeartIcon, SearchIcon } from "./icons";
 
@@ -13,29 +13,17 @@ function isActive(pathname: string, href: string) {
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [openPath, setOpenPath] = useState<string | null>(null);
   const menuOpen = openPath === pathname;
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
+  // Thanh menu nổi: viên trắng bo tròn trên nền trong suốt. Hero tự kéo lên nằm
+  // dưới menu bằng chiều cao --header-h (globals.css).
   return (
     <header
       style={{ viewTransitionName: "site-header" }}
-      className={`sticky top-0 z-40 border-b bg-white/95 transition-all duration-300 ${
-        scrolled ? "border-black/5 shadow-md" : "border-transparent"
-      }`}
+      className="pointer-events-none sticky top-0 z-40 h-(--header-h) px-3 pt-3 lg:pt-4"
     >
-      <div
-        className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 transition-all duration-300 ${
-          scrolled ? "py-3.5" : "py-6"
-        }`}
-      >
+      <div className="pointer-events-auto mx-auto flex h-full max-w-[79rem] items-center justify-between gap-4 rounded-full bg-white/95 pl-5 pr-3 shadow-lg shadow-brand-green-dark/10 ring-1 ring-black/5 sm:pr-5">
         <Link href="/" className="transition-transform hover:scale-[1.03]">
           <Image
             src="/brand/logo.webp"
@@ -43,7 +31,7 @@ export function SiteHeader() {
             width={160}
             height={74}
             priority
-            className={`w-auto transition-all duration-300 ${scrolled ? "h-10" : "h-12"}`}
+            className="h-10 w-auto lg:h-12"
           />
         </Link>
         <nav className="hidden items-center gap-5 whitespace-nowrap text-sm xl:gap-7 font-medium text-zinc-700 lg:flex">
@@ -96,11 +84,11 @@ export function SiteHeader() {
         </div>
       </div>
       <nav
-        className={`overflow-hidden border-t border-black/5 bg-white transition-all duration-300 lg:hidden ${
-          menuOpen ? "max-h-[28rem] opacity-100" : "max-h-0 border-transparent opacity-0"
+        className={`mx-auto mt-2 max-w-[79rem] rounded-3xl bg-white shadow-xl shadow-brand-green-dark/15 ring-1 ring-black/5 transition duration-200 lg:hidden ${
+          menuOpen ? "pointer-events-auto opacity-100" : "invisible -translate-y-2 opacity-0"
         }`}
       >
-        <ul className="mx-auto max-w-7xl px-6 py-2">
+        <ul className="p-3">
           {MAIN_NAV.map((item) => {
             const active = isActive(pathname, item.href);
             return (

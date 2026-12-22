@@ -18,6 +18,15 @@
   --brand-cream: #fdf8f0;
   --brand-mint: #d3f0da;
   --brand-sun: #ffedbf;
+
+  /* Chỗ dành cho thanh menu nổi (khoảng hở phía trên + viên menu). */
+  --header-h: 4.5rem;
+}
+
+@media (width >= 64rem) {
+  :root {
+    --header-h: 5.5rem;
+  }
 }
 
 /* Cỡ chữ toàn site: lớn hơn mặc định Tailwind khoảng 1 bậc cho dễ đọc. */

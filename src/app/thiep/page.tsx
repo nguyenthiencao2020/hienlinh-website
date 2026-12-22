@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function CardPage() {
   return (
-    <div className="bg-gradient-to-b from-brand-sun to-transparent to-[32rem] px-6 py-12 lg:py-16">
+    <div className="-mt-(--header-h) bg-gradient-to-b from-brand-sun to-transparent to-[32rem] px-6 pb-12 pt-[calc(var(--header-h)+2.5rem)] lg:pb-16">
       <div className="mx-auto max-w-6xl">
         <Breadcrumbs items={[{ label: "Thiệp yêu thương" }]} className="text-sm" />
         <h1 className="mt-4 text-balance text-4xl font-bold leading-tight tracking-tight text-brand-green-dark xl:text-5xl">
