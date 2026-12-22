@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { shrinkImage } from "@/lib/shrink-image";
-import { createClient } from "@/lib/supabase/client";
+import { uploadImage } from "@/lib/media";
 
 export function ImageUploadField({
   name,
@@ -27,19 +26,11 @@ export function ImageUploadField({
 
     setUploading(true);
     setError("");
-    const file = await shrinkImage(picked);
-    const supabase = createClient();
-    const path = `${folder}/${Date.now()}-${file.name}`;
-    const { error: uploadError } = await supabase.storage.from("media").upload(path, file);
-
-    if (uploadError) {
-      setError("Tải ảnh lên thất bại: " + uploadError.message);
-      setUploading(false);
-      return;
+    try {
+      setValue(await uploadImage(picked, folder));
+    } catch (err) {
+      setError("Tải ảnh lên thất bại: " + (err as Error).message);
     }
-
-    const { data } = supabase.storage.from("media").getPublicUrl(path);
-    setValue(data.publicUrl);
     setUploading(false);
     if (fileInputRef.current) fileInputRef.current.value = "";
   }

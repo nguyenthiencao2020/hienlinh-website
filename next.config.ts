@@ -20,6 +20,17 @@ const nextConfig: NextConfig = {
   ],
   // "/co-so" không có trang riêng: đưa về danh sách cơ sở.
   redirects: async () => [{ source: "/co-so", destination: "/hoat-dong#co-so", permanent: false }],
+  // Ảnh /images/... không còn trong mã nguồn thì lấy từ Supabase Storage
+  // (media/site/...). Tệp có trong public/images vẫn được ưu tiên.
+  rewrites: async () =>
+    supabaseHostname
+      ? [
+          {
+            source: "/images/:path*",
+            destination: `${new URL(process.env.NEXT_PUBLIC_SUPABASE_URL!).origin}/storage/v1/object/public/media/site/:path*`,
+          },
+        ]
+      : [],
   images: {
     remotePatterns: supabaseHostname
       ? [{ protocol: "https", hostname: supabaseHostname }]
