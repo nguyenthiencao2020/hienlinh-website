@@ -152,7 +152,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="section-mist px-6 py-16">
+      <section className="section-mint px-6 py-16">
         <div className="mx-auto max-w-6xl">
           <Reveal>
             <div className="text-center">

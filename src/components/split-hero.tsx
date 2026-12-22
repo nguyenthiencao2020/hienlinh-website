@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import Image from "@/components/fade-image";
-import { LightTouch } from "@/components/light-touch";
 import { PhotoMorph } from "@/components/photo-morph";
 
 const SIZES = {
@@ -17,7 +16,7 @@ export function SplitHero({
   imagePosition = "center",
   size = "sm",
   morphName,
-  lightTouch = false,
+  sunSweep = false,
   children,
 }: {
   imageSrc: string;
@@ -26,13 +25,13 @@ export function SplitHero({
   size?: keyof typeof SIZES;
   /** Trùng tên với ảnh trên thẻ để ảnh "bay" từ thẻ sang hero. */
   morphName?: string;
-  /** Bật hiệu ứng "Chạm để thắp sáng" (Trang Chủ). */
-  lightTouch?: boolean;
+  /** Vệt nắng lướt qua ảnh một lần khi mở trang (Trang Chủ). */
+  sunSweep?: boolean;
   children: ReactNode;
 }) {
   const s = SIZES[size];
   return (
-    <section className={`grid bg-gradient-to-b from-brand-cream from-50% to-background lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] ${s.grid}`}>
+    <section className={`grid bg-gradient-to-b from-brand-sun from-55% to-background lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] ${s.grid}`}>
       {/* Lề trái thẳng hàng với logo trên thanh menu (max-w-7xl + px-6). */}
       <div
         className={`flex min-w-0 flex-col items-start justify-center px-6 lg:pl-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] lg:pr-10 ${s.text}`}
@@ -46,11 +45,11 @@ export function SplitHero({
           alt={imageAlt}
           fill
           priority
-          className={`object-cover ${lightTouch ? "" : "animate-kenburns"}`}
+          className="animate-kenburns object-cover"
           style={{ objectPosition: imagePosition }}
           sizes="(min-width: 1024px) 55vw, 100vw"
         />
-        {lightTouch && <LightTouch src={imageSrc} position={imagePosition} />}
+        {sunSweep && <div aria-hidden className="sun-sweep pointer-events-none absolute inset-0" />}
       </div>
       </PhotoMorph>
     </section>

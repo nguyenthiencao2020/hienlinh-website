@@ -2,7 +2,7 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --background: #fffdf9;
+  --background: #fffbf1;
   --foreground: #1c1c1c;
 
   /* Xanh + nâu: đúng mã lấy từ logo chính thức (Ref/logo.png) — dùng cho
@@ -16,7 +16,8 @@
   --brand-orange-dark: #d96f10;
   --brand-orange-light: #f8bb83;
   --brand-cream: #fdf8f0;
-  --brand-mist: #eaf2ec;
+  --brand-mint: #d3f0da;
+  --brand-sun: #ffedbf;
 }
 
 /* Cỡ chữ toàn site: lớn hơn mặc định Tailwind khoảng 1 bậc cho dễ đọc. */
@@ -43,7 +44,8 @@
   --color-brand-orange-dark: var(--brand-orange-dark);
   --color-brand-orange-light: var(--brand-orange-light);
   --color-brand-cream: var(--brand-cream);
-  --color-brand-mist: var(--brand-mist);
+  --color-brand-mint: var(--brand-mint);
+  --color-brand-sun: var(--brand-sun);
 }
 
 body {
@@ -54,20 +56,20 @@ body {
   font-family: var(--font-be-vietnam-pro), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
-/* Nền các phần chuyển màu liền mạch: trắng ấm (nền chung) → xanh sương → trắng
-   ấm, không có đường cắt ngang. Cuối mỗi trang luôn ngả về xanh sương để nối
-   vào chân trang. Phần thường không cần đặt nền; phần nhấn dùng `section-mist`. */
+/* Nền các phần chuyển màu liền mạch: vàng nắng (hero) → trắng kem (nền chung) →
+   xanh bạc hà → trắng kem, không có đường cắt ngang. Cuối mỗi trang luôn ngả về
+   vàng nắng để nối vào chân trang. Phần thường không cần đặt nền; phần nhấn dùng `section-mint`. */
 .page-fade {
-  background: linear-gradient(to bottom, transparent calc(100% - min(30rem, 50%)), var(--brand-mist)) no-repeat;
+  background: linear-gradient(to bottom, transparent calc(100% - min(30rem, 50%)), var(--brand-sun)) no-repeat;
 }
 
-@utility section-mist {
+@utility section-mint {
   background: linear-gradient(
     to bottom,
-    rgb(234 242 236 / 0),
-    var(--brand-mist) min(12rem, 35%),
-    var(--brand-mist) max(100% - 14rem, 65%),
-    rgb(234 242 236 / 0)
+    rgb(211 240 218 / 0),
+    var(--brand-mint) min(12rem, 35%),
+    var(--brand-mint) max(100% - 14rem, 65%),
+    rgb(211 240 218 / 0)
   );
 }
 
@@ -171,64 +173,20 @@ body {
   animation: hero-open 1.1s cubic-bezier(0.33, 1, 0.68, 1) backwards;
 }
 
-/* "Chạm để thắp sáng": lớp ảnh tối bị khoét một vòng sáng bán kính --r tại
-   (--x, --y). Vòng sáng tự lan hết ảnh sau 5 giây, hoặc ngay khi chạm. */
-@property --r {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-
-@keyframes light-up {
+/* Vệt nắng ấm lướt chéo qua ảnh hero Trang Chủ, tự chạy đúng một lần. */
+@keyframes sun-sweep {
+  from {
+    transform: translateX(-110%);
+  }
   to {
-    --r: 250vmax;
-    visibility: hidden;
+    transform: translateX(110%);
   }
 }
 
-@keyframes light-up-now {
-  to {
-    --r: 250vmax;
-    visibility: hidden;
-  }
-}
-
-@keyframes light-hint {
-  50% {
-    transform: scale(1.06);
-  }
-}
-
-.light-touch {
-  --x: 50%;
-  --y: 45%;
-  cursor: pointer;
-  transition: --r 0.5s ease-out;
-  animation: light-up 2.4s 5s ease-in forwards;
-}
-
-.light-touch[data-lit="true"] {
-  animation: light-up-now 1.8s ease-in forwards;
-}
-
-.light-touch-dark {
-  background-size: cover;
-  filter: grayscale(0.9) brightness(0.5);
-  mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), transparent 35%, #000);
-}
-
-.light-touch-glow {
-  background: radial-gradient(circle min(var(--r), 24rem) at var(--x) var(--y), rgb(255 190 110 / 0.4), transparent);
-  mix-blend-mode: soft-light;
-}
-
-.light-touch-hint {
-  animation: light-hint 1.8s ease-in-out infinite;
-  transition: opacity 0.3s;
-}
-
-.light-touch[data-lit="true"] .light-touch-hint {
-  opacity: 0;
+.sun-sweep {
+  background: linear-gradient(105deg, transparent 20%, rgb(255 205 130 / 0.55) 50%, transparent 80%);
+  mix-blend-mode: screen;
+  animation: sun-sweep 2.2s 0.7s ease-in-out both;
 }
 
 /* Khung ảnh nở rộng khi cuộn tới; trình duyệt cũ thấy khung bo góc đứng yên. */
@@ -281,7 +239,7 @@ body {
   @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
     .light-read {
       --lit: 100%;
-      background-image: linear-gradient(var(--brand-green-dark) var(--lit), #7b827e calc(var(--lit) + 12%));
+      background-image: linear-gradient(var(--brand-green-dark) var(--lit), #737a76 calc(var(--lit) + 12%));
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -427,7 +385,7 @@ html:has(.photo-dialog[open]) {
   .letter * {
     animation: none;
   }
-  .light-touch {
+  .sun-sweep {
     display: none;
   }
 }

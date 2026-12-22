@@ -39,7 +39,7 @@ export function PhotoGallery({ photos }: { photos: Photo[] }) {
               type="button"
               onClick={() => open(i)}
               aria-label={`Xem ảnh lớn: ${p.alt}`}
-              className="group relative block h-full w-full cursor-zoom-in overflow-hidden rounded-2xl bg-brand-mist outline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-orange"
+              className="group relative block h-full w-full cursor-zoom-in overflow-hidden rounded-2xl bg-brand-mint outline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-orange"
             >
               <Image
                 src={i === 0 ? p.src : p.thumb}

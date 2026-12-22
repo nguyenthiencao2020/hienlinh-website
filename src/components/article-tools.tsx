@@ -50,7 +50,7 @@ export function ArticleTools() {
   }
 
   const button =
-    "inline-flex items-center gap-2 rounded-full border border-brand-green/25 bg-white px-4 py-2 text-sm font-semibold text-brand-green shadow-sm transition-colors hover:border-brand-green hover:bg-brand-mist";
+    "inline-flex items-center gap-2 rounded-full border border-brand-green/25 bg-white px-4 py-2 text-sm font-semibold text-brand-green shadow-sm transition-colors hover:border-brand-green hover:bg-brand-mint";
 
   return (
     <>

@@ -6,7 +6,7 @@ export type Crumb = { label: string; href?: string };
 export function Breadcrumbs({ items, className = "" }: { items: Crumb[]; className?: string }) {
   const all: Crumb[] = [{ label: "Trang Chủ", href: "/" }, ...items];
   return (
-    <nav aria-label="Breadcrumb" className={`text-zinc-500 ${className}`}>
+    <nav aria-label="Breadcrumb" className={`text-zinc-600 ${className}`}>
       <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
         {all.map((c, i) => {
           const last = i === all.length - 1;
