@@ -12,7 +12,7 @@ export function facilityCover(f: Facility) {
 // Thẻ cơ sở dùng chung cho mọi trang: ảnh phủ kín, tên + địa chỉ đặt trên ảnh
 // nên mọi thẻ luôn cao bằng nhau dù có hay không có địa chỉ.
 export function FacilityCard({ facility, programName }: { facility: Facility; programName?: string }) {
-  const addressLine = shortAddress(facility.address);
+  const addressLine = shortAddress(facility.address) ?? "Địa chỉ đang cập nhật";
   return (
     <Link
       href={`/co-so/${facility.slug}`}
@@ -36,12 +36,10 @@ export function FacilityCard({ facility, programName }: { facility: Facility; pr
       </span>
       <div className="absolute inset-x-0 bottom-0 p-5 text-white">
         <p className="text-lg font-semibold leading-snug">{facility.name}</p>
-        {addressLine && (
-          <p className="mt-1.5 flex items-start gap-1.5 text-sm text-white/80">
-            <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0" />
-            <span className="line-clamp-1">{addressLine}</span>
-          </p>
-        )}
+        <p className="mt-1.5 flex items-start gap-1.5 text-sm text-white/80">
+          <MapPinIcon className="mt-1 h-4 w-4 shrink-0" />
+          <span className="line-clamp-1">{addressLine}</span>
+        </p>
       </div>
     </Link>
   );

@@ -2,22 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { FOOTER_LINKS, SITE } from "@/lib/site-config";
 import { NewsletterForm } from "./newsletter-form";
+import { SocialLinks } from "./social-links";
 import { LeafyBackground } from "./leafy-background";
 import {
-  FacebookIcon,
   GlobeIcon,
   HeartIcon,
   LeafIcon,
   MailIcon,
   MapPinIcon,
   PhoneIcon,
-  YoutubeIcon,
 } from "./icons";
-
-const SOCIALS = [
-  { href: SITE.socials.facebook, label: "Facebook", Icon: FacebookIcon },
-  { href: SITE.socials.youtube, label: "YouTube", Icon: YoutubeIcon },
-].filter((s) => s.href);
 
 export function SiteFooter() {
   return (
@@ -28,7 +22,7 @@ export function SiteFooter() {
         <h2 className="text-2xl font-bold sm:text-3xl">
           Đăng Ký Tham Gia Thiện Nguyện &amp; Quyên Góp
         </h2>
-        <p className="mx-auto mt-3 max-w-xl text-white/80">
+        <p className="mx-auto mt-3 max-w-2xl text-white/80">
           Mỗi sự đóng góp là mầm ánh sáng yêu thương gửi tới những người yếu thế.
         </p>
         <Link
@@ -45,23 +39,11 @@ export function SiteFooter() {
           <Image src="/brand/logo-white.webp" alt={SITE.fullName} width={160} height={74} className="h-auto w-40" />
           <p className="mt-3 text-sm font-medium text-brand-orange-light">Nơi Ánh Sáng Chạm Trái Tim</p>
           <p className="mt-4 text-sm text-zinc-300/80">
-            Hiển Linh là nơi kết nối những tấm lòng thiện nguyện để cùng nhau lan
-            tỏa yêu thương và tạo nên tác động tích cực bền vững.
+            Nơi mỗi người đều được sống trong phẩm giá, tình thương và hy vọng.
           </p>
-          {SOCIALS.length > 0 && (
           <div className="mt-5 flex gap-3">
-            {SOCIALS.map(({ href, label, Icon }) => (
-              <a
-                key={label}
-                href={href}
-                aria-label={label}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
-              >
-                <Icon className="h-4 w-4" />
-              </a>
-            ))}
+            <SocialLinks className="bg-white/10 text-white" hoverClassName="hover:bg-white/20" />
           </div>
-          )}
         </div>
 
         <div>

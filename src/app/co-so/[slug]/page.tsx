@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Reveal } from "@/components/reveal";
 import { HeartIcon, LeafIcon, MapPinIcon } from "@/components/icons";
+import { HIDDEN_FACILITIES_FILTER, FACILITY_PLACEHOLDER_INTROS } from "@/lib/facilities";
 import { createPublicClient } from "@/lib/supabase/public";
 import { FacilityCard, facilityCover } from "@/components/facility-card";
 import { parseLocations } from "@/lib/maps";
@@ -23,6 +24,7 @@ export async function generateMetadata({
     .from("facilities")
     .select("name, description")
     .eq("slug", slug)
+    .not("slug", "in", HIDDEN_FACILITIES_FILTER)
     .maybeSingle<{ name: string; description: string | null }>();
   if (!data) return {};
   return { title: data.name, description: data.description?.slice(0, 160) || undefined };
@@ -45,6 +47,7 @@ export default async function FacilityPage({
     .from("facilities")
     .select("*")
     .eq("slug", slug)
+    .not("slug", "in", HIDDEN_FACILITIES_FILTER)
     .maybeSingle<Facility>();
 
   if (!facility) notFound();
@@ -57,6 +60,7 @@ export default async function FacilityPage({
       .from("facilities")
       .select("*")
       .neq("id", facility.id)
+      .not("slug", "in", HIDDEN_FACILITIES_FILTER)
       .order("sort_order", { ascending: true })
       .returns<Facility[]>(),
   ]);
@@ -66,7 +70,9 @@ export default async function FacilityPage({
   const related = [...pool.filter(isSameProgram), ...pool.filter((f) => !isSameProgram(f))].slice(0, 3);
   const allSameProgram = related.length > 0 && related.every(isSameProgram);
 
-  const paragraphs = facility.description
+  const hasOfficialIntro = !!facility.description?.trim();
+  const intro = hasOfficialIntro ? facility.description : (FACILITY_PLACEHOLDER_INTROS[facility.slug] ?? "");
+  const paragraphs = intro
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean);
@@ -157,6 +163,9 @@ export default async function FacilityPage({
                     ))}
                   </Reveal>
                 )}
+                {!hasOfficialIntro && (
+                  <p className="mt-4 text-sm italic text-zinc-500">Nội dung chi tiết đang được cập nhật.</p>
+                )}
               </>
             ) : (
               <Reveal className="mt-8 block rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 px-6 py-10 text-center">
@@ -219,34 +228,33 @@ export default async function FacilityPage({
                     </div>
                   </div>
                 )}
-                {locations.length > 0 && (
-                  <div className="flex gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-green/10 text-brand-green">
-                      <MapPinIcon className="h-4 w-4" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs uppercase tracking-wide text-zinc-400">
-                        {locations.length > 1 ? `Địa chỉ (${locations.length} cơ sở)` : "Địa chỉ"}
-                      </p>
-                      <ul className="mt-1 space-y-3">
-                        {locations.map((loc, i) => (
-                          <li key={i} className={locations.length > 1 ? "rounded-xl bg-zinc-50 p-3" : ""}>
-                            {loc.label && <p className="text-sm font-semibold text-brand-green">{loc.label}</p>}
-                            <p className="text-sm text-zinc-700">{loc.address}</p>
-                            <a
-                              href={loc.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="mt-1.5 inline-flex items-center gap-1 text-sm font-medium text-brand-orange hover:underline"
-                            >
-                              Xem bản đồ{loc.label ? ` ${loc.label.toLowerCase()}` : ""} ↗
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                <div className="flex gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-green/10 text-brand-green">
+                    <MapPinIcon className="h-4 w-4" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs uppercase tracking-wide text-zinc-400">
+                      {locations.length > 1 ? `Địa chỉ (${locations.length} cơ sở)` : "Địa chỉ"}
+                    </p>
+                    <ul className="mt-1 space-y-3">
+                      {locations.map((loc, i) => (
+                        <li key={i} className={locations.length > 1 ? "rounded-xl bg-zinc-50 p-3" : ""}>
+                          {loc.label && <p className="text-sm font-semibold text-brand-green">{loc.label}</p>}
+                          <p className="text-sm text-zinc-700">{loc.address}</p>
+                          <a
+                            href={loc.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-1.5 inline-flex items-center gap-1 text-sm font-medium text-brand-orange hover:underline"
+                          >
+                            Xem bản đồ{loc.label ? ` ${loc.label.toLowerCase()}` : ""} ↗
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                    {!locations.length && <p className="mt-1 text-sm text-zinc-500">Đang cập nhật</p>}
                   </div>
-                )}
+                </div>
                 <div className="space-y-2.5 border-t border-zinc-100 pt-5">
                   <Link
                     href={program ? `/tham-gia?linh-vuc=${program.slug}` : "/tham-gia"}

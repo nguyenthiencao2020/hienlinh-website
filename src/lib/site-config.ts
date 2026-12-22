@@ -6,10 +6,21 @@ export const SITE = {
   phone: "0388 478 772",
   email: "contact@hienlinh-fmm.org",
   website: "hienlinh-fmm.org",
-  // Điền link thật khi có — link nào để trống sẽ không hiển thị trên web.
+  // Điền link thật khi có. Facebook/YouTube để trống sẽ hiện icon giữ chỗ
+  // (không bấm được); "other" để trống thì không hiển thị.
   socials: {
     facebook: "",
     youtube: "",
+    other: "",
+  },
+  // Tài khoản nhận ủng hộ (trang Tham Gia). Mục nào để trống sẽ hiện "Đang cập
+  // nhật". qrImage: đường dẫn ảnh trong thư mục public, VD "/images/qr.png".
+  bank: {
+    accountName: "",
+    accountNumber: "",
+    bankName: "",
+    transferNote: "",
+    qrImage: "",
   },
 };
 

@@ -13,7 +13,7 @@ export function PageHero({
   imageSrc?: string;
 }) {
   return (
-    <div className="relative h-64 overflow-hidden sm:h-72">
+    <div className="relative h-72 overflow-hidden">
       <Image
         src={imageSrc}
         alt=""

@@ -20,3 +20,12 @@ export const PROGRAM_ICONS: Record<string, ComponentType<{ className?: string }>
   "tam-ly": UsersIcon,
   "thien-nguyen": LeafIcon,
 };
+
+// Dòng nhãn nhỏ phía trên tên lĩnh vực trên thẻ.
+export const PROGRAM_TAGLINES: Record<string, string> = {
+  "giao-duc": "Sứ mệnh giáo dục",
+  "y-te": "Chăm sóc sức khỏe",
+  "luu-tru": "Mái ấm & lưu trú",
+  "tam-ly": "Hỗ trợ tinh thần",
+  "thien-nguyen": "Hoạt động xã hội",
+};
