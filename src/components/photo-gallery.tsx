@@ -34,7 +34,7 @@ export function PhotoGallery({ photos }: { photos: Photo[] }) {
     <>
       <ul className="grid auto-rows-[9rem] grid-cols-2 gap-3 sm:auto-rows-[11rem] sm:grid-cols-3">
         {photos.map((p, i) => (
-          <li key={p.src} className={i === 0 ? "col-span-2 row-span-2" : i === 3 && photos.length === 4 ? "sm:col-span-3" : ""}>
+          <li key={p.src} className={i === 0 ? "col-span-2 row-span-2" : i === photos.length - 1 && photos.length % 3 === 1 ? "sm:col-span-3" : ""}>
             <button
               type="button"
               onClick={() => open(i)}

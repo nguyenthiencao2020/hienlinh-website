@@ -7,8 +7,8 @@ import { PhotoGallery } from "@/components/photo-gallery";
 import { PhotoMorph } from "@/components/photo-morph";
 import { SplitHero } from "@/components/split-hero";
 import { Reveal } from "@/components/reveal";
-import { HeartIcon, LeafIcon, MapPinIcon } from "@/components/icons";
-import { HIDDEN_FACILITIES_FILTER, FACILITY_PLACEHOLDER_INTROS } from "@/lib/facilities";
+import { HeartIcon, LeafIcon, MapPinIcon, PhoneIcon } from "@/components/icons";
+import { HIDDEN_FACILITIES_FILTER, FACILITY_PHONES, FACILITY_PLACEHOLDER_INTROS } from "@/lib/facilities";
 import { facilityGallery } from "@/lib/facility-gallery";
 import { createPublicClient } from "@/lib/supabase/public";
 import { FacilityCard, facilityCover } from "@/components/facility-card";
@@ -31,7 +31,8 @@ export async function generateMetadata({
     .not("slug", "in", HIDDEN_FACILITIES_FILTER)
     .maybeSingle<{ name: string; description: string | null }>();
   if (!data) return {};
-  return { title: data.name, description: data.description?.slice(0, 160) || undefined };
+  const summary = data.description?.replace(/^## /gm, "").replace(/\s+/g, " ").trim().slice(0, 160);
+  return { title: data.name, description: summary || undefined };
 }
 
 // Không render sẵn lúc build; mỗi slug được render ở lượt truy cập đầu rồi cache (ISR).
@@ -84,6 +85,7 @@ export default async function FacilityPage({
   const ProgramIcon = (program && PROGRAM_ICONS[program.slug]) || LeafIcon;
   const photos = facilityGallery(facility.slug);
   const locations = parseLocations(facility.address);
+  const phone = FACILITY_PHONES[facility.slug];
 
   return (
     <div>
@@ -146,14 +148,21 @@ export default async function FacilityPage({
                     <span aria-hidden className="absolute -top-6 right-4 select-none font-serif text-[120px] leading-none text-brand-orange/15">
                       &ldquo;
                     </span>
-                    <p className="relative text-justify text-lg leading-relaxed text-zinc-800 sm:text-xl">{lead}</p>
+                    <p className="relative text-lg leading-relaxed text-zinc-800 sm:text-xl">{lead}</p>
                   </blockquote>
                 </Reveal>
                 {rest.length > 0 && (
                   <Reveal delay={120} className="mt-8 block space-y-5 text-justify leading-relaxed text-zinc-600">
-                    {rest.map((p, i) => (
-                      <p key={i}>{p}</p>
-                    ))}
+                    {/* Đoạn bắt đầu bằng "## " là tiêu đề mục. */}
+                    {rest.map((p, i) =>
+                      p.startsWith("## ") ? (
+                        <h3 key={i} className="text-balance pt-4 text-left text-xl font-bold leading-snug text-brand-green">
+                          {p.slice(3)}
+                        </h3>
+                      ) : (
+                        <p key={i}>{p}</p>
+                      ),
+                    )}
                   </Reveal>
                 )}
                 {!hasOfficialIntro && (
@@ -257,6 +266,19 @@ export default async function FacilityPage({
                     {!locations.length && <p className="mt-1 text-sm text-zinc-500">Đang cập nhật</p>}
                   </div>
                 </div>
+                {phone && (
+                  <div className="flex gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-green/10 text-brand-green">
+                      <PhoneIcon className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <p className="text-xs uppercase tracking-wide text-zinc-400">Điện thoại</p>
+                      <a href={`tel:${phone.replace(/\s/g, "")}`} className="font-medium text-zinc-800 hover:text-brand-green">
+                        {phone}
+                      </a>
+                    </div>
+                  </div>
+                )}
                 <div className="space-y-2.5 border-t border-zinc-100 pt-5">
                   <Link
                     href={program ? `/tham-gia?linh-vuc=${program.slug}#tinh-nguyen` : "/tham-gia#tinh-nguyen"}

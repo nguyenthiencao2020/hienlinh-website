@@ -70,6 +70,10 @@ export function FacilityForm({
       />
       <div>
         <label className="block text-sm font-medium text-zinc-700">Giới thiệu</label>
+        <p className="mt-1 text-sm text-zinc-500">
+          Cách nhau một dòng trống là sang đoạn mới. Muốn có tiêu đề mục, gõ <strong>##</strong> và một dấu cách ở đầu
+          dòng, ví dụ: ## Hướng đến tương lai
+        </p>
         <textarea
           name="description"
           rows={8}
