@@ -40,6 +40,12 @@ Next.js (App Router) + Supabase (DB/Storage/Auth làm CMS) + Vercel + GitHub.
 2. Khai báo 2 biến môi trường ở trên trong **Project Settings → Environment Variables**.
 3. Mỗi lần push lên `main` sẽ tự deploy production; mỗi PR có preview URL riêng.
 
+## Tạm ẩn website
+
+Website đang ẩn: người lạ chỉ thấy trang chờ, ai mở link riêng `?xem=<mã>` thì
+xem được trên máy đó trong 180 ngày. Mở lại cho mọi người: đổi `SITE_HIDDEN`
+thành `false` trong `src/lib/site-gate.ts` rồi deploy. Không ghi mã vào kho.
+
 ## Sitemap
 
 ```
